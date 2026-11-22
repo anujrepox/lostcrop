@@ -16,7 +16,27 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- QR Code library with fallback CDN loader -->
+  <script>
+    (function() {
+      function loadQR(cb) {
+        if (window.QRCode) { cb(); return; }
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+        s.onload = cb;
+        s.onerror = function() {
+          var s2 = document.createElement('script');
+          s2.src = 'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js';
+          s2.onload = cb;
+          s2.onerror = function() { console.error('QR library failed to load from all CDNs'); };
+          document.head.appendChild(s2);
+        };
+        document.head.appendChild(s);
+      }
+      window.loadQRCodeLibrary = loadQR;
+    })();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -990,7 +1010,6 @@
       <div class="nav-links">
         <button class="tab-btn" data-target="crop-tool">✂️ Crop Img</button>
         <button class="tab-btn" data-target="compress-tool">🗜️ Compress Img</button>
-        <button class="tab-btn" data-target="enhance-tool">✨ Enhance Img</button>
         <button class="tab-btn" data-target="rotate-tool">🔄 Rotate Img</button>
         <button class="tab-btn" data-target="text-tool">✏️ Text on Img</button>
         <button class="tab-btn" data-target="pdf-tool">📄 Img to PDF</button>
@@ -1117,54 +1136,6 @@
           <div class="controls">
             <button id="compressResetButton">🔄 Reset</button>
             <button id="compressDownloadButton" class="primary">⬇️ Compress & Download</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOOL 2b: PHOTO ENHANCER (NEW) -->
-      <div class="app-card" id="enhance-tool">
-        <div class="app-header"><h2>✨ Photo Enhancer (Upscale)</h2></div>
-        <div class="subhead">Increase image resolution &amp; file size. Perfect for meeting minimum upload requirements or print quality.</div>
-        <div class="upload-area" id="enhanceUploadArea">
-          <label class="upload-btn-label" for="enhanceFileInput">
-            <span class="upload-icon">✨</span>
-            <span class="upload-text">Select an image</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
-            <input type="file" id="enhanceFileInput" accept="image/*">
-          </label>
-        </div>
-        <div class="editor-panel" id="enhanceEditorPanel">
-          <div class="crop-area">
-            <div class="img-container">
-              <img id="enhanceImage" src="" alt="image to enhance" style="display: none;">
-            </div>
-          </div>
-          <div class="compress-settings">
-            <div class="quality-header">
-              <label for="enhanceScaleSlider">Upscale Factor</label>
-              <span id="enhanceScaleValue">2×</span>
-            </div>
-            <input type="range" id="enhanceScaleSlider" min="1.5" max="4" value="2" step="0.5">
-            <div class="quality-header" style="margin-top: 0.5rem;">
-              <label for="enhanceQualitySlider">Output Quality</label>
-              <span id="enhanceQualityValue">95%</span>
-            </div>
-            <input type="range" id="enhanceQualitySlider" min="50" max="100" value="95" step="5">
-            <label class="checkbox-label" style="margin-top: 0.25rem;">
-              <input type="checkbox" id="enhanceSharpen" checked> Apply sharpening (keeps upscaled image crisp)
-            </label>
-          </div>
-          <div class="file-info">
-            <span>Original: <strong id="enhanceOriginalSize">0 KB</strong></span>
-            <span class="increase" id="enhanceNewSize">--</span>
-          </div>
-          <div class="file-info" style="margin-top: 0.5rem;">
-            <span>Dimensions: <strong id="enhanceDimensions">--</strong></span>
-            <span class="increase" id="enhanceNewDimensions">--</span>
-          </div>
-          <div class="controls">
-            <button id="enhanceResetButton">🔄 Reset</button>
-            <button id="enhanceDownloadButton" class="primary">⬇️ Enhance &amp; Download</button>
           </div>
         </div>
       </div>
@@ -1595,7 +1566,6 @@
   </div>
 
   <script>
-    /* Set PDF.js worker script path once globally */
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     /* =========================================
@@ -1630,6 +1600,12 @@
         btn.classList.add('active');
         const targetId = btn.getAttribute('data-target');
         document.getElementById(targetId).classList.add('active');
+
+        /* Fix: trigger QR generation when its tab opens */
+        if (targetId === 'qr-code-tool') {
+          const card = document.getElementById('qr-code-tool');
+          if (card) card.dispatchEvent(new CustomEvent('qr-open'));
+        }
       });
     });
 
@@ -1811,181 +1787,6 @@
       });
 
       qualitySlider.style.setProperty('--val', '66.6%');
-    })();
-
-    /* =========================================
-       3b. PHOTO ENHANCER LOGIC (NEW)
-       ========================================= */
-    (function() {
-      const imageElement = document.getElementById('enhanceImage');
-      const fileInput = document.getElementById('enhanceFileInput');
-      const resetButton = document.getElementById('enhanceResetButton');
-      const downloadButton = document.getElementById('enhanceDownloadButton');
-      const uploadArea = document.getElementById('enhanceUploadArea');
-      const editorPanel = document.getElementById('enhanceEditorPanel');
-      const infoPanel = document.querySelector('#enhance-tool .file-info');
-      const secondInfoPanel = document.querySelectorAll('#enhance-tool .file-info')[1];
-
-      const originalSizeText = document.getElementById('enhanceOriginalSize');
-      const newSizeText = document.getElementById('enhanceNewSize');
-      const originalDimensionsText = document.getElementById('enhanceDimensions');
-      const newDimensionsText = document.getElementById('enhanceNewDimensions');
-
-      const scaleSlider = document.getElementById('enhanceScaleSlider');
-      const scaleValue = document.getElementById('enhanceScaleValue');
-      const qualitySlider = document.getElementById('enhanceQualitySlider');
-      const qualityValue = document.getElementById('enhanceQualityValue');
-      const sharpenCheckbox = document.getElementById('enhanceSharpen');
-
-      let originalFile = null;
-      let originalImg = null;
-      let debounceTimer = null;
-
-      // Sharpen kernel (unsharp mask — 3x3 convolution)
-      function applySharpen(canvas, strength) {
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        const src = ctx.getImageData(0, 0, w, h);
-        const dst = ctx.createImageData(w, h);
-        const s = strength; // 0..1
-        const center = 1 + 4 * s;
-        const edge = -s;
-        const data = src.data;
-        const out = dst.data;
-
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const i = (y * w + x) * 4;
-            for (let c = 0; c < 3; c++) {
-              let v = data[i + c] * center;
-              if (x > 0) v += data[i - 4 + c] * edge;
-              if (x < w - 1) v += data[i + 4 + c] * edge;
-              if (y > 0) v += data[i - w * 4 + c] * edge;
-              if (y < h - 1) v += data[i + w * 4 + c] * edge;
-              out[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
-            }
-            out[i + 3] = data[i + 3];
-          }
-        }
-        ctx.putImageData(dst, 0, 0);
-      }
-
-      // Render the upscaled canvas with current settings
-      function renderUpscaledCanvas() {
-        if (!originalImg) return null;
-        const scale = parseFloat(scaleSlider.value);
-        const quality = parseInt(qualitySlider.value) / 100;
-        const sharpen = sharpenCheckbox.checked;
-
-        const newW = Math.round(originalImg.width * scale);
-        const newH = Math.round(originalImg.height * scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = newW;
-        canvas.height = newH;
-        const ctx = canvas.getContext('2d');
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(originalImg, 0, 0, newW, newH);
-        if (sharpen && scale >= 1.5) {
-          applySharpen(canvas, 0.35);
-        }
-        return { canvas, quality, newW, newH };
-      }
-
-      function updateEstimate() {
-        if (!originalFile || !originalImg) return;
-        const scale = parseFloat(scaleSlider.value);
-        const quality = parseInt(qualitySlider.value) / 100;
-        scaleValue.textContent = `${scale}×`;
-        qualityValue.textContent = `${Math.round(quality * 100)}%`;
-
-        const percentScale = ((scale - 1.5) / (4 - 1.5)) * 100;
-        scaleSlider.style.setProperty('--val', `${percentScale}%`);
-        const percentQ = ((qualitySlider.value - 50) / 50) * 100;
-        qualitySlider.style.setProperty('--val', `${percentQ}%`);
-
-        newSizeText.textContent = 'Calculating...';
-        newSizeText.style.color = 'var(--text-muted)';
-
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          const result = renderUpscaledCanvas();
-          if (!result) return;
-          const dataUrl = result.canvas.toDataURL('image/jpeg', result.quality);
-          const head = dataUrl.indexOf(',') + 1;
-          const bytes = Math.ceil((dataUrl.length - head) * 3 / 4);
-          const ratio = originalFile.size > 0 ? (bytes / originalFile.size) : 0;
-
-          newSizeText.textContent = `→ ${formatBytes(bytes)} (${ratio.toFixed(1)}× bigger)`;
-          newSizeText.style.color = '#ff0000';
-          newDimensionsText.textContent = `→ ${result.newW} × ${result.newH} px`;
-          newDimensionsText.style.color = '#ff0000';
-        }, 150);
-      }
-
-      fileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file || !file.type.startsWith('image/')) return;
-        originalFile = file;
-        uploadArea.style.display = 'none';
-        editorPanel.style.display = 'flex';
-        infoPanel.style.display = 'flex';
-        secondInfoPanel.style.display = 'flex';
-        originalSizeText.textContent = formatBytes(file.size);
-
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const img = new Image();
-          img.onload = function() {
-            originalImg = img;
-            imageElement.src = ev.target.result;
-            imageElement.style.display = 'block';
-            originalDimensionsText.textContent = `${img.width} × ${img.height} px`;
-            updateEstimate();
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      scaleSlider.addEventListener('input', updateEstimate);
-      qualitySlider.addEventListener('input', updateEstimate);
-      sharpenCheckbox.addEventListener('change', updateEstimate);
-
-      downloadButton.addEventListener('click', function() {
-        const result = renderUpscaledCanvas();
-        if (!result) return;
-        const dataUrl = result.canvas.toDataURL('image/jpeg', result.quality);
-        const link = document.createElement('a');
-        link.download = `lostcrop-enhanced-${Date.now()}.jpg`;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
-
-      resetButton.addEventListener('click', function() {
-        imageElement.src = '';
-        imageElement.style.display = 'none';
-        fileInput.value = '';
-        originalFile = null;
-        originalImg = null;
-        uploadArea.style.display = 'flex';
-        editorPanel.style.display = 'none';
-        infoPanel.style.display = 'none';
-        secondInfoPanel.style.display = 'none';
-        scaleSlider.value = 2;
-        scaleSlider.style.setProperty('--val', '20%');
-        scaleValue.textContent = '2×';
-        qualitySlider.value = 95;
-        qualitySlider.style.setProperty('--val', '90%');
-        qualityValue.textContent = '95%';
-        sharpenCheckbox.checked = true;
-      });
-
-      scaleSlider.style.setProperty('--val', '20%');
-      qualitySlider.style.setProperty('--val', '90%');
     })();
 
     /* =========================================
@@ -3710,7 +3511,7 @@
     })();
 
     /* =========================================
-       16. QR CODE LOGIC
+       16. QR CODE LOGIC (FIXED)
        ========================================= */
     (function() {
       const textInput = document.getElementById('qrTextInput');
@@ -3719,32 +3520,100 @@
       const sizeValue = document.getElementById('qrSizeValue');
       const qrContainer = document.getElementById('qrcode');
       const downloadButton = document.getElementById('qrDownloadButton');
+      const qrCard = document.getElementById('qr-code-tool');
 
       let qrCodeInstance = null;
+      let hasGenerated = false;
 
-      function generateQR() {
-        const text = textInput.value.trim() || "https://lostcrop.com";
-        const color = colorInput.value;
-        const size = parseInt(sizeSlider.value);
+      function safeGenerate() {
+        if (!window.QRCode) {
+          console.warn('QRCode library not ready yet');
+          return false;
+        }
+
+        const text = (textInput.value || '').trim() || 'https://lostcrop.com';
+        const color = colorInput.value || '#ff0000';
+        const size = parseInt(sizeSlider.value, 10) || 300;
 
         sizeValue.textContent = size;
         qrContainer.innerHTML = '';
 
-        qrCodeInstance = new QRCode(qrContainer, {
-          text: text,
-          width: size,
-          height: size,
-          colorDark: color,
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
-        });
+        try {
+          qrCodeInstance = new QRCode(qrContainer, {
+            text: text,
+            width: size,
+            height: size,
+            colorDark: color,
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+          hasGenerated = true;
+          return true;
+        } catch (err) {
+          console.error('QR generation failed:', err);
+          qrContainer.innerHTML =
+            '<div style="color:#ef4444;padding:1rem;text-align:center;font-size:0.85rem;">' +
+            '⚠️ Could not generate QR code. Try refreshing the page.</div>';
+          return false;
+        }
       }
 
-      generateQR();
+      function ensureGenerated() {
+        const isVisible = qrCard.classList.contains('active') &&
+                          qrCard.offsetWidth > 0 &&
+                          qrCard.offsetHeight > 0;
 
-      textInput.addEventListener('input', generateQR);
-      colorInput.addEventListener('input', generateQR);
-      sizeSlider.addEventListener('input', generateQR);
+        if (!isVisible) return;
+
+        if (!window.QRCode) {
+          if (typeof window.loadQRCodeLibrary === 'function') {
+            window.loadQRCodeLibrary(function() {
+              if (!hasGenerated) safeGenerate();
+            });
+          }
+          return;
+        }
+        if (!hasGenerated) safeGenerate();
+      }
+
+      let debounceTimer = null;
+      function scheduleRegenerate() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          if (window.QRCode && qrCard.classList.contains('active')) {
+            hasGenerated = false;
+            safeGenerate();
+          }
+        }, 120);
+      }
+
+      textInput.addEventListener('input', scheduleRegenerate);
+      colorInput.addEventListener('input', scheduleRegenerate);
+      sizeSlider.addEventListener('input', scheduleRegenerate);
+
+      // Listen for the custom event fired by tab click
+      qrCard.addEventListener('qr-open', () => {
+        if (!hasGenerated) setTimeout(ensureGenerated, 50);
+      });
+
+      // MutationObserver as backup
+      const observer = new MutationObserver(() => {
+        if (qrCard.classList.contains('active') && !hasGenerated) {
+          setTimeout(ensureGenerated, 50);
+        }
+      });
+      observer.observe(qrCard, { attributes: true, attributeFilter: ['class'] });
+
+      // Try to init early if library is already loaded
+      function tryInit() {
+        if (window.QRCode) { ensureGenerated(); return; }
+        if (typeof window.loadQRCodeLibrary === 'function') {
+          window.loadQRCodeLibrary(function() { ensureGenerated(); });
+        }
+      }
+      tryInit();
+      setTimeout(tryInit, 500);
+      setTimeout(tryInit, 1500);
 
       downloadButton.addEventListener('click', function() {
         const canvas = qrContainer.querySelector('canvas');
@@ -3757,7 +3626,10 @@
           dataUrl = img.src;
         }
 
-        if (!dataUrl) return;
+        if (!dataUrl) {
+          alert('No QR code to download yet.');
+          return;
+        }
 
         const link = document.createElement('a');
         link.download = `lostcrop-qr-${Date.now()}.png`;
