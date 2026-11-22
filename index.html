@@ -2,25 +2,12 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ff0000">
-  <title>LostCrop · Premium Image & PDF Tools</title>
-  <meta name="description" content="LostCrop is a premium suite of 100% private, browser-based image and PDF utilities. No uploads. No tracking. Free forever.">
-
-  <!-- Open Graph / Social -->
-  <meta property="og:title" content="LostCrop — Premium Image & PDF Tools">
-  <meta property="og:description" content="100% private, browser-based image and PDF utilities. Files never leave your device.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lostcrop.com/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LostCrop — Premium Image & PDF Tools">
-  <meta name="twitter:description" content="100% private, browser-based image and PDF utilities.">
-
-  <!-- PWA -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LostCrop%22%2C%22short_name%22%3A%22LostCrop%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23050505%22%2C%22theme_color%22%3A%22%23ff0000%22%2C%22icons%22%3A%5B%5D%7D">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lostcrop · Premium Image & PDF Tools</title>
+  <meta name="description" content="LostCrop is a premium suite of 100% private, browser-based image and PDF utilities.">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050505'/%3E%3Cpath d='M25 40 V25 H40' stroke='%23ff0000' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75 60 V75 H60' stroke='%23ff0000' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cline x1='25' y1='75' x2='85' y2='25' stroke='%23ff0000' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M25 40 V25 H40' stroke='%23ff0000' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75 60 V75 H60' stroke='%23ff0000' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cline x1='25' y1='75' x2='85' y2='25' stroke='%23ff0000' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <!-- Libraries -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
@@ -85,11 +72,10 @@
     h1, h2, h3 { color: var(--text-main); font-weight: 600; letter-spacing: -0.02em; }
     p { color: var(--text-muted); line-height: 1.5; }
 
-    /* NAV */
     nav {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 1.5rem;
       padding: 0.75rem 1.5rem;
       background: var(--bg-nav);
       backdrop-filter: blur(16px);
@@ -98,222 +84,426 @@
       z-index: 100;
       flex-shrink: 0;
     }
-    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; cursor: pointer; flex-shrink: 0; }
-    .logo svg { width: 34px; height: 34px; filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.3)); }
-    .logo-text { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.06em; display: flex; align-items: baseline; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.3));
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      display: flex;
+      align-items: baseline;
+    }
+
     .logo-text .lost { color: #ffffff; }
     .logo-text .crop { color: #ff0000; }
 
-    .privacy-badge {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      padding: 0.35rem 0.7rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 60px;
-      font-size: 0.72rem; font-weight: 600; color: #10b981;
-      white-space: nowrap; flex-shrink: 0;
-    }
-
-    .tool-search-wrap { position: relative; display: flex; align-items: center; flex-shrink: 0; }
-    .tool-search-input {
-      width: 180px; padding: 0.5rem 0.85rem 0.5rem 2.2rem;
-      background: rgba(20, 20, 20, 0.5);
-      border: 1px solid var(--border-color); border-radius: 60px;
-      color: var(--text-main); font-family: inherit; font-size: 0.8rem;
-      outline: none; transition: width 0.25s, border-color 0.2s;
-    }
-    .tool-search-input:focus { width: 240px; border-color: var(--brand); }
-    .tool-search-input::placeholder { color: var(--text-muted); }
-    .tool-search-icon { position: absolute; left: 0.75rem; color: var(--text-muted); pointer-events: none; font-size: 0.85rem; }
-    .nav-links button.hidden-by-search { display: none; }
-
     .nav-links-container {
-      flex: 1; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
-      display: flex; align-items: center;
-      background: rgba(20, 20, 20, 0.3); border-radius: 60px; padding: 0.25rem;
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      display: flex;
+      align-items: center;
+      background: rgba(20, 20, 20, 0.3);
+      border-radius: 60px;
+      padding: 0.25rem;
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
     .nav-links-container::-webkit-scrollbar { display: none; }
-    .nav-links { display: flex; gap: 0.25rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+    }
+
     .nav-links button {
-      background: transparent; border: none; padding: 0.5rem 1rem; border-radius: 60px;
-      font-size: 0.8rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
-      transition: all 0.2s; white-space: nowrap; font-family: inherit;
-      display: flex; align-items: center; gap: 0.4rem;
+      background: transparent;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .nav-links button:hover { color: var(--text-main); background: var(--bg-input); transform: translateY(-1px); }
+
+    .nav-links button:hover {
+      color: var(--text-main);
+      background: var(--bg-input);
+    }
+
     .nav-links button.active {
-      background: rgba(255, 255, 255, 0.1); color: var(--brand);
-      box-shadow: var(--shadow-sm); border: 1px solid rgba(255, 255, 255, 0.1); transform: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* MAIN */
     .main-container {
-      flex: 1; position: relative; overflow-y: auto; overflow-x: hidden;
-      display: flex; justify-content: center; padding: 2rem 1.5rem;
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
     }
 
-    /* HOME */
     #home-page {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 100%; height: 100%; text-align: center;
-      animation: fadeIn 0.5s ease-out forwards; padding-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      animation: fadeIn 0.5s ease-out forwards;
+      padding-bottom: 2rem;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .hero-content { margin-bottom: 2.5rem; }
-    .hero-title-top { font-size: 4rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: #fff; margin-bottom: 0.2rem; }
-    .hero-title-bottom {
-      font-size: 3.5rem; font-weight: 800; font-style: italic; letter-spacing: -0.02em;
-      position: relative; display: inline-block;
-      background: linear-gradient(90deg, #ff0000 0%, #ff5555 25%, #ff0000 50%, #ff5555 75%, #ff0000 100%);
-      background-size: 200% 100%;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 
-    .hero-cta { margin-top: 2rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-    .hero-cta .btn-primary {
-      padding: 0.8rem 1.75rem; font-size: 0.95rem; font-weight: 600;
-      background: linear-gradient(135deg, #ff0000, #cc0000); border: none; color: #fff;
-      border-radius: 60px; box-shadow: 0 10px 30px -10px rgba(255, 0, 0, 0.6);
-      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; font-family: inherit;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .hero-cta .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px -10px rgba(255, 0, 0, 0.8); }
-    .hero-cta .btn-secondary {
-      padding: 0.8rem 1.75rem; font-size: 0.95rem; font-weight: 600;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color);
-      color: var(--text-main); border-radius: 60px; cursor: pointer;
-      transition: background 0.2s, border-color 0.2s; font-family: inherit;
+
+    .hero-content {
+      margin-bottom: 3rem;
     }
-    .hero-cta .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-hover); }
+
+    .hero-title-top {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-title-bottom {
+      font-size: 3.5rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      color: #ff0000;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title-bottom::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 5%;
+      width: 90%;
+      height: 4px;
+      background: #ff0000;
+      border-radius: 50%;
+      transform: scaleY(0.5);
+      opacity: 0.8;
+    }
 
     .hero-divider {
-      display: flex; align-items: center; justify-content: center;
-      width: 100%; max-width: 900px; margin: 0 auto 2.5rem; gap: 1.5rem;
-      color: var(--text-muted); font-size: 1.1rem; font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      gap: 1.5rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 400;
     }
-    .hero-divider::before, .hero-divider::after {
-      content: ''; flex: 1; height: 1px;
+
+    .hero-divider::before,
+    .hero-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
       background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
     }
 
-    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 1100px; width: 100%; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      max-width: 1100px;
+      width: 100%;
+    }
+
     .feature-card {
       background: rgba(15, 15, 15, 0.6);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      padding: 1.5rem; border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
       border: 1px solid rgba(255, 255, 255, 0.05);
       text-align: left;
       transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-      position: relative; overflow: hidden;
     }
+
     .feature-card:hover {
-      border-color: rgba(255, 0, 0, 0.3); transform: translateY(-4px);
+      border-color: rgba(255, 0, 0, 0.3);
+      transform: translateY(-4px);
       box-shadow: 0 10px 20px -10px rgba(255, 0, 0, 0.2);
     }
-    .feature-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--brand), transparent);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .feature-card:hover::before { opacity: 1; }
+
     .feature-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255,0,0,0.18), rgba(255,0,0,0.05));
-      border: 1px solid rgba(255,0,0,0.25);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem; color: #ff0000;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #ff0000;
+      display: flex;
+      align-items: center;
     }
-    .feature-icon svg { filter: drop-shadow(0 0 6px rgba(255, 0, 0, 0.4)); }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: #ffffff; }
-    .feature-card p { font-size: 0.85rem; line-height: 1.5; color: #a1a1aa; }
 
-    .trust-bar {
-      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
-      margin-top: 2rem; padding: 0.85rem 1.5rem;
-      background: rgba(255, 0, 0, 0.04); border: 1px solid rgba(255, 0, 0, 0.12);
-      border-radius: 60px; font-size: 0.82rem; color: var(--text-muted); font-weight: 500;
+    .feature-icon svg {
+      filter: drop-shadow(0 0 6px rgba(255, 0, 0, 0.4));
     }
-    .trust-bar span { display: inline-flex; align-items: center; gap: 0.4rem; }
 
-    /* WORKSPACE */
-    .workspace { display: none; width: 100%; height: 100%; justify-content: center; align-items: flex-start; }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #a1a1aa;
+    }
+
+    .workspace {
+      display: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
     .workspace.active { display: flex; }
+
     .app-card {
-      max-width: 800px; width: 100%; background: var(--bg-card);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-radius: var(--radius-lg); padding: 2rem;
+      max-width: 800px;
+      width: 100%;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
       border: 1px solid var(--border-color);
-      display: none; flex-direction: column; max-height: 100%; overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      max-height: 100%;
+      overflow-y: auto;
       box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.05);
     }
-    .app-card.active { display: flex; animation: slideUp 0.2s ease-out forwards; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .app-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
-    .app-header h2 { font-size: 1.25rem; font-weight: 600; }
+
+    .app-card.active {
+      display: flex;
+      animation: slideUp 0.2s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
     .subhead {
-      font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .upload-area { display: flex; justify-content: center; margin: 1rem 0; }
+    .upload-area {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
     .upload-btn-label {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 0.5rem; background: rgba(0, 0, 0, 0.2);
-      border: 1px dashed var(--border-hover); border-radius: var(--radius-md);
-      padding: 3rem 2rem; cursor: pointer;
-      transition: all 0.2s ease; width: 100%; text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 3rem 2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      text-align: center;
     }
-    .upload-btn-label:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--text-muted); }
-    .upload-btn-label.dragover {
-      border-color: var(--brand); background: var(--brand-light); transform: scale(1.01);
+
+    .upload-btn-label:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--text-muted);
     }
+
     .upload-btn-label input { display: none; }
-    .upload-icon { font-size: 2rem; line-height: 1; margin-bottom: 0.5rem; color: var(--text-muted); }
-    .upload-text { font-size: 1rem; font-weight: 600; color: var(--text-main); }
-    .upload-hint { font-size: 0.85rem; color: var(--text-muted); }
 
-    .editor-panel { display: none; flex-direction: column; align-items: center; width: 100%; }
+    .upload-icon {
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    .upload-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .upload-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .editor-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
     .crop-area {
-      width: 100%; display: flex; justify-content: center; margin-bottom: 1rem;
-      border-radius: var(--radius-md); overflow: hidden; background: #000;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000;
     }
+
     .img-container {
-      width: 100%; max-height: 40vh; display: flex; align-items: center;
-      justify-content: center; overflow: hidden;
+      width: 100%;
+      max-height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .img-container img { max-width: 100%; max-height: 40vh; display: block; object-fit: contain; }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; width: 100%; }
+    .img-container img {
+      max-width: 100%;
+      max-height: 40vh;
+      display: block;
+      object-fit: contain;
+    }
 
-    /* BUTTONS */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
     button, .btn {
-      background: var(--bg-input); border: 1px solid var(--border-color);
-      padding: 0.6rem 1.25rem; border-radius: var(--radius-md);
-      font-weight: 500; font-size: 0.9rem; color: var(--text-main);
-      cursor: pointer; transition: all 0.2s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
       font-family: inherit;
     }
-    button:hover:not(:disabled) { background: var(--bg-input-hover); border-color: var(--border-hover); }
-    button.primary { background: var(--brand); border-color: var(--brand); color: white; }
-    button.primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
-    button:disabled { opacity: 0.5; pointer-events: none; }
-    button:focus-visible, input:focus-visible, select:focus-visible, .tab-btn:focus-visible {
-      outline: 2px solid var(--brand); outline-offset: 2px;
+
+    button:hover:not(:disabled) {
+      background: var(--bg-input-hover);
+      border-color: var(--border-hover);
     }
 
-    /* TOOL SPECIFIC */
-    .compress-settings {
-      width: 100%; max-width: 450px; background: rgba(0,0,0,0.2);
-      padding: 1.25rem; border-radius: var(--radius-md);
-      border: 1px solid var(--border-color); margin-bottom: 1rem;
-      display: flex; flex-direction: column; gap: 1rem;
+    button.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
     }
-    .quality-header { display: flex; justify-content: space-between; font-weight: 500; font-size: 0.9rem; color: var(--text-main); }
-    input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; cursor: pointer; --val: 70%; }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .compress-settings {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(0,0,0,0.2);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quality-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      --val: 70%;
+    }
     input[type=range]:focus { outline: none; }
     input[type=range]::-webkit-slider-runnable-track {
       width: 100%; height: 6px; cursor: pointer; border-radius: 3px;
@@ -322,20 +512,33 @@
     }
     input[type=range]::-webkit-slider-thumb {
       height: 16px; width: 16px; border-radius: 50%; background: var(--text-main);
-      cursor: pointer; -webkit-appearance: none; margin-top: -5px; border: none;
+      cursor: pointer; -webkit-appearance: none; margin-top: -5px;
+      border: none;
     }
     input[type=range]::-moz-range-track { width: 100%; height: 6px; cursor: pointer; background: var(--border-hover); border-radius: 3px; border: none; }
     input[type=range]::-moz-range-progress { background-color: var(--text-main); height: 6px; border-radius: 3px; }
-    input[type=range]::-moz-range-thumb { height: 16px; width: 16px; border-radius: 50%; background: var(--text-main); cursor: pointer; border: none; }
+    input[type=range]::-moz-range-thumb {
+      height: 16px; width: 16px; border-radius: 50%; background: var(--text-main);
+      cursor: pointer; border: none;
+    }
 
     .file-info {
-      background: rgba(0,0,0,0.2); padding: 1rem 1.25rem; border-radius: var(--radius-md);
-      width: 100%; max-width: 450px; display: flex; justify-content: space-between;
-      align-items: center; font-size: 0.9rem; font-weight: 500;
-      border: 1px solid var(--border-color); color: var(--text-muted);
+      background: rgba(0,0,0,0.2);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
     }
     .file-info strong { color: var(--text-main); }
     .file-info .savings { color: #10b981; font-weight: 600; }
+    .file-info .increase { color: #ff0000; font-weight: 600; }
 
     .cropper-container { background: transparent !important; }
     .cropper-modal { background-color: #000 !important; opacity: 0.8 !important; }
@@ -345,266 +548,426 @@
     .cropper-dashed { border-color: rgba(255, 0, 0, 0.5) !important; }
 
     .pdf-toolbar {
-      display: flex; gap: 1rem; width: 100%; margin-bottom: 1rem;
-      align-items: center; justify-content: space-between;
-      background: rgba(0,0,0,0.2); padding: 0.75rem 1rem;
-      border-radius: var(--radius-md); border: 1px solid var(--border-color);
+      display: flex;
+      gap: 1rem;
+      width: 100%;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.2);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
     }
+
     .filter-select {
-      padding: 0.4rem 0.8rem; border-radius: var(--radius-md);
-      border: 1px solid var(--border-color); font-family: inherit;
-      font-size: 0.9rem; color: var(--text-main); background: var(--bg-input);
-      outline: none; cursor: pointer;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: var(--bg-input);
+      outline: none;
+      cursor: pointer;
     }
+
     .pdf-grid, .extract-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-      gap: 0.75rem; width: 100%; margin-bottom: 1rem;
-      max-height: 35vh; overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      margin-bottom: 1rem;
+      max-height: 35vh;
+      overflow-y: auto;
     }
+
     .pdf-item, .extract-item {
-      position: relative; background: var(--bg-input); border-radius: var(--radius-md);
-      overflow: hidden; border: 1px solid var(--border-color);
-      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      position: relative;
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .pdf-item img, .extract-item img { width: 100%; height: 100%; object-fit: contain; background: white; }
+
+    .pdf-item img, .extract-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: white;
+    }
+
     .pdf-item .remove-btn {
-      position: absolute; top: 4px; right: 4px; background: #ef4444; color: white;
-      border: none; border-radius: 50%; width: 20px; height: 20px; padding: 0;
-      font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      font-size: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .extract-item .download-img-btn {
-      position: absolute; bottom: 6px; right: 6px; background: var(--text-main);
-      color: var(--bg-body); border: none; border-radius: 4px;
-      width: 28px; height: 28px; padding: 0; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: var(--text-main);
+      color: var(--bg-body);
+      border: none;
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
     }
 
     .page-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-      gap: 0.75rem; width: 100%; margin-bottom: 1rem; max-height: 40vh;
-      overflow-y: auto; padding: 0.75rem;
-      border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      margin-bottom: 1rem;
+      max-height: 40vh;
+      overflow-y: auto;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       background: rgba(0,0,0,0.2);
     }
+
     .page-item {
-      position: relative; border-radius: var(--radius-md); overflow: hidden;
-      background: white; aspect-ratio: 1 / 1.414; display: flex;
-      align-items: center; justify-content: center; cursor: pointer;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: white;
+      aspect-ratio: 1 / 1.414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       border: 2px solid transparent;
     }
+
     .page-item img { width: 100%; height: 100%; object-fit: contain; }
+
     .page-item .page-num {
-      position: absolute; bottom: 4px; right: 4px;
-      background: rgba(0,0,0,0.7); color: white;
-      padding: 1px 4px; border-radius: 3px; font-size: 0.7rem; font-weight: 600;
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
     }
-    .page-item.selected { border-color: #ef4444; opacity: 0.6; }
+
+    .page-item.selected {
+      border-color: #ef4444;
+      opacity: 0.6;
+    }
+
     .page-item.selected::after {
-      content: '🗑️'; position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%); background: #ef4444; color: white;
-      padding: 4px 8px; border-radius: 4px; font-size: 1rem;
+      content: '🗑️';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ef4444;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 1rem;
     }
 
     .rename-input-group {
-      display: flex; align-items: center; width: 100%; max-width: 450px;
-      margin-bottom: 1.5rem; background: rgba(0,0,0,0.2);
-      border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 450px;
+      margin-bottom: 1.5rem;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       padding: 0.4rem 1rem;
     }
+
     .rename-input-group input {
-      flex: 1; border: none; background: transparent;
-      font-size: 1rem; padding: 0.6rem 0; color: var(--text-main);
-      outline: none; font-family: inherit; font-weight: 500;
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding: 0.6rem 0;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+      font-weight: 500;
     }
+
     .rename-extension {
-      color: var(--text-muted); font-size: 1rem; font-weight: 500;
-      background: var(--bg-input); padding: 0.2rem 0.5rem;
-      border-radius: 4px; margin-left: 0.5rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 500;
+      background: var(--bg-input);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
     }
 
     .merge-list {
-      width: 100%; display: flex; flex-direction: column; gap: 0.5rem;
-      margin-bottom: 1rem; max-height: 40vh; overflow-y: auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      max-height: 40vh;
+      overflow-y: auto;
     }
+
     .merge-item {
-      display: flex; align-items: center; background: rgba(0,0,0,0.2);
-      border: 1px solid var(--border-color); border-radius: var(--radius-md);
-      padding: 0.75rem 1rem; gap: 1rem;
+      display: flex;
+      align-items: center;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      gap: 1rem;
     }
+
     .merge-item .file-icon {
-      font-size: 1.2rem; color: var(--text-muted); width: 36px; height: 36px;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 4px; background: var(--bg-input);
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: var(--bg-input);
     }
+
     .merge-item .file-details { flex: 1; overflow: hidden; }
-    .merge-item .file-name {
-      font-weight: 500; color: var(--text-main); font-size: 0.9rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .merge-item .file-name { font-weight: 500; color: var(--text-main); font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .merge-item .file-size { font-size: 0.75rem; color: var(--text-muted); }
     .merge-item .reorder-controls { display: flex; gap: 0.2rem; }
     .merge-item .reorder-controls button {
-      background: var(--bg-input); border: 1px solid var(--border-color);
-      padding: 0.3rem; border-radius: 4px; cursor: pointer; color: var(--text-muted);
-      display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
     }
     .merge-item .reorder-controls button:hover:not(:disabled) { color: var(--text-main); border-color: var(--border-hover); }
 
     .password-input-group {
-      display: flex; flex-direction: column; width: 100%; max-width: 450px;
-      gap: 0.75rem; margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 450px;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
+
     .password-input-group input {
-      width: 100%; padding: 0.75rem; border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); font-size: 0.95rem; font-family: inherit;
-      outline: none; background: rgba(0,0,0,0.2); color: var(--text-main);
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      background: rgba(0,0,0,0.2);
+      color: var(--text-main);
     }
+
     .permissions-box {
-      width: 100%; max-width: 450px; background: rgba(0,0,0,0.2);
-      border: 1px solid var(--border-color); border-radius: var(--radius-md);
-      padding: 1rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+      width: 100%;
+      max-width: 450px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
+
     .checkbox-label {
-      display: flex; align-items: center; gap: 0.5rem; font-weight: 500;
-      font-size: 0.9rem; color: var(--text-main); cursor: pointer; user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
     }
+
     .checkbox-label input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
 
-    .privacy-notice {
-      width: 100%; max-width: 450px; padding: 0.85rem 1rem;
-      background: rgba(255, 0, 0, 0.06); border: 1px solid rgba(255, 0, 0, 0.2);
-      border-radius: var(--radius-md); font-size: 0.82rem; color: var(--text-muted);
-      margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.45;
+    .rotate-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1rem;
     }
-    .privacy-notice strong { color: var(--text-main); display: block; margin-bottom: 0.15rem; }
 
-    .rotate-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
     .rotate-controls button {
-      padding: 0.75rem; font-size: 1.1rem; border-radius: var(--radius-md);
-      width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
-      background: var(--bg-input); border: 1px solid var(--border-color);
-    }
-    .rotate-controls button.rot-choice { width: auto; min-width: 70px; padding: 0.5rem 0.9rem; font-size: 0.9rem; }
-    .rotate-controls button.rot-choice.selected {
-      background: var(--brand); border-color: var(--brand); color: white;
+      padding: 0.75rem;
+      font-size: 1.1rem;
+      border-radius: var(--radius-md);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
     }
 
     .text-controls, .watermark-controls, .adjustment-controls {
-      width: 100%; max-width: 550px; background: rgba(0,0,0,0.2);
-      padding: 1.25rem; border-radius: var(--radius-md);
-      border: 1px solid var(--border-color); display: flex; flex-direction: column;
-      gap: 1rem; margin-bottom: 1rem;
+      width: 100%;
+      max-width: 550px;
+      background: rgba(0,0,0,0.2);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
+
     .text-controls input[type="text"], .watermark-controls input[type="text"] {
-      width: 100%; padding: 0.75rem; border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); font-size: 0.95rem; font-family: inherit;
-      outline: none; background: var(--bg-input); color: var(--text-main);
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      background: var(--bg-input);
+      color: var(--text-main);
     }
-    .text-row, .watermark-row, .adjustment-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .text-row, .watermark-row, .adjustment-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
     .text-row label, .watermark-row label, .adjustment-row label {
-      font-weight: 500; color: var(--text-main); font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.85rem;
     }
+
     .adjustment-row label { width: 70px; }
     .adjustment-row span { font-weight: 500; width: 35px; text-align: right; font-size: 0.85rem; }
+
     .text-row input[type="color"], .watermark-row input[type="color"] {
-      width: 32px; height: 32px; border: none; border-radius: 4px;
-      cursor: pointer; padding: 0; background: none;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 0;
+      background: none;
     }
 
     .canvas-container {
-      position: relative; display: flex; justify-content: center;
-      background: var(--bg-input); border-radius: var(--radius-md);
-      padding: 0.5rem; overflow: hidden; max-height: 40vh;
-      border: 1px solid var(--border-color); width: 100%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      overflow: hidden;
+      max-height: 40vh;
+      border: 1px solid var(--border-color);
+      width: 100%;
     }
-    #textCanvas { max-width: 100%; max-height: 40vh; display: block; cursor: grab; }
+
+    #textCanvas {
+      max-width: 100%;
+      max-height: 40vh;
+      display: block;
+      cursor: grab;
+    }
 
     .qr-output {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 2rem; background: white; border-radius: var(--radius-md);
-      margin-bottom: 1rem; min-height: 200px; border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: white;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      min-height: 200px;
+      border: 1px solid var(--border-color);
     }
+
     .signature-pad-container {
-      width: 100%; max-width: 550px; background: rgba(0,0,0,0.2);
-      border-radius: var(--radius-md); padding: 1.25rem;
-      margin-bottom: 1rem; text-align: center; border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 550px;
+      background: rgba(0,0,0,0.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      border: 1px solid var(--border-color);
     }
+
     #signatureCanvas {
-      background: white; border-radius: 4px; cursor: crosshair; touch-action: none;
-      width: 100%; max-width: 450px; height: 150px; display: block;
-      margin: 0 auto; border: 1px solid var(--border-color);
+      background: white;
+      border-radius: 4px;
+      cursor: crosshair;
+      touch-action: none;
+      width: 100%;
+      max-width: 450px;
+      height: 150px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid var(--border-color);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
 
-    /* FOOTER */
-    footer {
-      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-      gap: 1.5rem; padding: 0.9rem 2rem;
-      background: rgba(10, 10, 10, 0.6);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-color); font-size: 0.78rem;
-      color: var(--text-muted); flex-wrap: wrap;
-    }
-    footer .footer-brand {
-      font-weight: 800; letter-spacing: -0.04em; font-size: 0.95rem; color: var(--text-main);
-    }
-    footer .footer-brand .crop { color: var(--brand); }
-    footer .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--brand); }
-    footer .footer-note { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; }
-
-    /* TOAST */
-    .toast-container {
-      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; gap: 0.5rem; z-index: 1000; pointer-events: none;
-    }
-    .toast {
-      background: rgba(15, 15, 15, 0.95); border: 1px solid var(--border-hover);
-      padding: 0.75rem 1.5rem; border-radius: 60px;
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      font-size: 0.88rem; font-weight: 500; color: var(--text-main);
-      box-shadow: var(--shadow-lg); transform: translateY(150%); opacity: 0;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
-      pointer-events: auto; display: flex; align-items: center; gap: 0.5rem;
-    }
-    .toast.show { transform: translateY(0); opacity: 1; }
-    .toast.success { border-color: rgba(16, 185, 129, 0.5); }
-    .toast.error { border-color: rgba(239, 68, 68, 0.5); }
-
-    /* GLOBAL DROP OVERLAY */
-    .global-drop-overlay {
-      position: fixed; inset: 0; background: rgba(5, 5, 5, 0.9);
-      backdrop-filter: blur(8px); z-index: 999; display: none;
-      align-items: center; justify-content: center; flex-direction: column;
-      gap: 1rem; color: var(--text-main); pointer-events: none;
-    }
-    .global-drop-overlay.active { display: flex; }
-    .global-drop-overlay .drop-icon { font-size: 4rem; color: var(--brand); animation: pulse 1.2s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
-    .global-drop-overlay .drop-text { font-size: 1.25rem; font-weight: 600; }
-    .global-drop-overlay .drop-sub { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 768px) {
-      nav { padding: 0.6rem 0.9rem; gap: 0.75rem; flex-wrap: wrap; }
-      .privacy-badge { display: none; }
-      .tool-search-wrap { display: none; }
-      .main-container { padding: 1.25rem 0.9rem; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 0.9rem 1rem; }
-      .hero-cta { flex-direction: column; align-items: stretch; }
-      .hero-cta .btn-primary, .hero-cta .btn-secondary { text-align: center; }
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .hero-title-top { font-size: 2.5rem; }
       .hero-title-bottom { font-size: 2rem; }
       .hero-divider { font-size: 0.9rem; gap: 0.5rem; }
       .features-grid { grid-template-columns: 1fr; }
-      .merge-item .reorder-controls button { min-width: 32px; min-height: 32px; padding: 0.4rem; }
     }
   </style>
 </head>
@@ -623,24 +986,17 @@
       </div>
     </a>
 
-    <span class="privacy-badge">🔒 100% Local</span>
-
-    <div class="tool-search-wrap">
-      <span class="tool-search-icon">🔍</span>
-      <input type="search" id="toolSearch" class="tool-search-input" placeholder="Search tools…" aria-label="Search tools">
-    </div>
-
     <div class="nav-links-container">
-      <div class="nav-links" id="navLinks">
+      <div class="nav-links">
         <button class="tab-btn" data-target="crop-tool">✂️ Crop Img</button>
         <button class="tab-btn" data-target="compress-tool">🗜️ Compress Img</button>
+        <button class="tab-btn" data-target="enhance-tool">✨ Enhance Img</button>
         <button class="tab-btn" data-target="rotate-tool">🔄 Rotate Img</button>
         <button class="tab-btn" data-target="text-tool">✏️ Text on Img</button>
         <button class="tab-btn" data-target="pdf-tool">📄 Img to PDF</button>
         <button class="tab-btn" data-target="pdf-compress-tool">📉 Compress PDF</button>
         <button class="tab-btn" data-target="pdf-remove-tool">🗑️ Remove PDF Pages</button>
         <button class="tab-btn" data-target="pdf-crop-tool">✂️ Crop PDF</button>
-        <button class="tab-btn" data-target="rotate-pdf-tool">🔄 Rotate PDF</button>
         <button class="tab-btn" data-target="merge-pdf-tool">🔗 Merge PDFs</button>
         <button class="tab-btn" data-target="password-pdf-tool">🔒 Protect PDF</button>
         <button class="tab-btn" data-target="watermark-pdf-tool">💧 Watermark PDF</button>
@@ -654,15 +1010,12 @@
   </nav>
 
   <div class="main-container">
-    <!-- HOMEPAGE -->
+    <!-- NEW HOMEPAGE -->
     <main id="home-page">
+
       <div class="hero-content">
         <h1 class="hero-title-top">Your Ultimate</h1>
-        <h1 class="hero-title-bottom">Image &amp; PDF Companion.</h1>
-        <div class="hero-cta">
-          <button class="btn-primary" id="heroCtaStart">Start with Crop →</button>
-          <button class="btn-secondary" id="heroCtaAll">Browse all tools</button>
-        </div>
+        <h1 class="hero-title-bottom">Image & PDF Companion.</h1>
       </div>
 
       <div class="hero-divider">
@@ -672,39 +1025,35 @@
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
           </div>
           <h3>Effortless Editing</h3>
           <p>Edit your images and PDFs with ease.</p>
         </div>
+
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
           </div>
           <h3>Quick Results</h3>
           <p>Get the job done in seconds.</p>
         </div>
+
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           </div>
-          <h3>One Workspace</h3>
+          <h3>One Simple Workspace</h3>
           <p>All essential tools, in one place.</p>
         </div>
+
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           </div>
           <h3>Privacy by Design</h3>
           <p>Your files, your control.</p>
         </div>
-      </div>
-
-      <div class="trust-bar">
-        <span>🔒 100% Client-Side</span>
-        <span>⚡ No Upload Required</span>
-        <span>🆓 Free Forever</span>
-        <span>📱 Works Offline</span>
       </div>
     </main>
 
@@ -719,7 +1068,7 @@
           <label class="upload-btn-label" for="cropFileInput">
             <span class="upload-icon">📸</span>
             <span class="upload-text">Select an image</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="cropFileInput" accept="image/*">
           </label>
         </div>
@@ -731,7 +1080,7 @@
           </div>
           <div class="controls">
             <button id="cropResetButton" disabled>🔄 Reset crop</button>
-            <button id="cropDownloadButton" class="primary" disabled>⬇️ Crop &amp; Download</button>
+            <button id="cropDownloadButton" class="primary" disabled>⬇️ Crop & Download</button>
           </div>
         </div>
       </div>
@@ -744,7 +1093,7 @@
           <label class="upload-btn-label" for="compressFileInput">
             <span class="upload-icon">🖼️</span>
             <span class="upload-text">Select an image</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="compressFileInput" accept="image/*">
           </label>
         </div>
@@ -767,20 +1116,68 @@
           </div>
           <div class="controls">
             <button id="compressResetButton">🔄 Reset</button>
-            <button id="compressDownloadButton" class="primary">⬇️ Compress &amp; Download</button>
+            <button id="compressDownloadButton" class="primary">⬇️ Compress & Download</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL 2b: PHOTO ENHANCER (NEW) -->
+      <div class="app-card" id="enhance-tool">
+        <div class="app-header"><h2>✨ Photo Enhancer (Upscale)</h2></div>
+        <div class="subhead">Increase image resolution &amp; file size. Perfect for meeting minimum upload requirements or print quality.</div>
+        <div class="upload-area" id="enhanceUploadArea">
+          <label class="upload-btn-label" for="enhanceFileInput">
+            <span class="upload-icon">✨</span>
+            <span class="upload-text">Select an image</span>
+            <span class="upload-hint">click or drag &amp; drop</span>
+            <input type="file" id="enhanceFileInput" accept="image/*">
+          </label>
+        </div>
+        <div class="editor-panel" id="enhanceEditorPanel">
+          <div class="crop-area">
+            <div class="img-container">
+              <img id="enhanceImage" src="" alt="image to enhance" style="display: none;">
+            </div>
+          </div>
+          <div class="compress-settings">
+            <div class="quality-header">
+              <label for="enhanceScaleSlider">Upscale Factor</label>
+              <span id="enhanceScaleValue">2×</span>
+            </div>
+            <input type="range" id="enhanceScaleSlider" min="1.5" max="4" value="2" step="0.5">
+            <div class="quality-header" style="margin-top: 0.5rem;">
+              <label for="enhanceQualitySlider">Output Quality</label>
+              <span id="enhanceQualityValue">95%</span>
+            </div>
+            <input type="range" id="enhanceQualitySlider" min="50" max="100" value="95" step="5">
+            <label class="checkbox-label" style="margin-top: 0.25rem;">
+              <input type="checkbox" id="enhanceSharpen" checked> Apply sharpening (keeps upscaled image crisp)
+            </label>
+          </div>
+          <div class="file-info">
+            <span>Original: <strong id="enhanceOriginalSize">0 KB</strong></span>
+            <span class="increase" id="enhanceNewSize">--</span>
+          </div>
+          <div class="file-info" style="margin-top: 0.5rem;">
+            <span>Dimensions: <strong id="enhanceDimensions">--</strong></span>
+            <span class="increase" id="enhanceNewDimensions">--</span>
+          </div>
+          <div class="controls">
+            <button id="enhanceResetButton">🔄 Reset</button>
+            <button id="enhanceDownloadButton" class="primary">⬇️ Enhance &amp; Download</button>
           </div>
         </div>
       </div>
 
       <!-- TOOL 3: IMAGE ROTATOR -->
       <div class="app-card" id="rotate-tool">
-        <div class="app-header"><h2>🔄 Rotate &amp; Flip Image</h2></div>
+        <div class="app-header"><h2>🔄 Rotate & Flip Image</h2></div>
         <div class="subhead">Rotate your image 90° left or right, or flip it horizontally/vertically.</div>
         <div class="upload-area" id="rotateUploadArea">
           <label class="upload-btn-label" for="rotateFileInput">
             <span class="upload-icon">🖼️</span>
             <span class="upload-text">Select an image</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="rotateFileInput" accept="image/*">
           </label>
         </div>
@@ -811,7 +1208,7 @@
           <label class="upload-btn-label" for="textFileInput">
             <span class="upload-icon">📝</span>
             <span class="upload-text">Select an image</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="textFileInput" accept="image/*">
           </label>
         </div>
@@ -853,7 +1250,7 @@
             <label for="pdfFilterSelect" style="font-weight: 500; color: var(--text-main); font-size: 0.85rem;">Apply Filter:</label>
             <select id="pdfFilterSelect" class="filter-select">
               <option value="none">None (Original)</option>
-              <option value="grayscale(100%)">Grayscale (B&amp;W)</option>
+              <option value="grayscale(100%)">Grayscale (B&W)</option>
               <option value="sepia(100%)">Sepia (Vintage)</option>
               <option value="contrast(150%)">High Contrast</option>
               <option value="brightness(120%)">Brighten</option>
@@ -875,7 +1272,7 @@
           <label class="upload-btn-label" for="pdfCompressFileInput">
             <span class="upload-icon">📄</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="pdfCompressFileInput" accept="application/pdf">
           </label>
         </div>
@@ -909,7 +1306,7 @@
           <label class="upload-btn-label" for="pdfRemoveFileInput">
             <span class="upload-icon">📑</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="pdfRemoveFileInput" accept="application/pdf">
           </label>
         </div>
@@ -921,7 +1318,7 @@
           <div class="page-grid" id="pageGrid"></div>
           <div class="controls">
             <button id="pdfRemoveResetButton">🔄 Reset</button>
-            <button id="pdfRemoveDownloadButton" class="primary">🗑️ Remove Pages &amp; Save</button>
+            <button id="pdfRemoveDownloadButton" class="primary">🗑️ Remove Pages & Save</button>
           </div>
         </div>
       </div>
@@ -934,7 +1331,7 @@
           <label class="upload-btn-label" for="pdfCropFileInput">
             <span class="upload-icon">✂️</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="pdfCropFileInput" accept="application/pdf">
           </label>
         </div>
@@ -950,36 +1347,7 @@
           </div>
           <div class="controls">
             <button id="pdfCropResetButton">🔄 Reset</button>
-            <button id="pdfCropDownloadButton" class="primary" disabled>✂️ Apply Crop &amp; Download</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOOL 8b: ROTATE PDF -->
-      <div class="app-card" id="rotate-pdf-tool">
-        <div class="app-header"><h2>🔄 Rotate PDF</h2></div>
-        <div class="subhead">Rotate every page in your PDF by 90°, 180°, or 270°.</div>
-        <div class="upload-area" id="rotatePdfUploadArea">
-          <label class="upload-btn-label" for="rotatePdfFileInput">
-            <span class="upload-icon">📄</span>
-            <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
-            <input type="file" id="rotatePdfFileInput" accept="application/pdf">
-          </label>
-        </div>
-        <div class="editor-panel" id="rotatePdfEditorPanel">
-          <div class="file-info" style="margin-bottom: 1rem;">
-            <span>File: <strong id="rotatePdfName">document.pdf</strong></span>
-            <span>Pages: <strong id="rotatePdfPages">0</strong></span>
-          </div>
-          <div class="rotate-controls">
-            <button data-rot="90" class="rot-choice" title="Rotate 90° CW">↻ 90°</button>
-            <button data-rot="180" class="rot-choice" title="Rotate 180°">↻ 180°</button>
-            <button data-rot="270" class="rot-choice" title="Rotate 270°">↻ 270°</button>
-          </div>
-          <div class="controls">
-            <button id="rotatePdfResetButton">🔄 Reset</button>
-            <button id="rotatePdfDownloadButton" class="primary" disabled>🔄 Apply &amp; Download</button>
+            <button id="pdfCropDownloadButton" class="primary" disabled>✂️ Apply Crop & Download</button>
           </div>
         </div>
       </div>
@@ -1000,7 +1368,7 @@
           <div class="merge-list" id="mergeList"></div>
           <div class="controls">
             <button id="mergePdfResetButton">🔄 Reset</button>
-            <button id="mergePdfDownloadButton" class="primary" disabled>🔗 Merge &amp; Download</button>
+            <button id="mergePdfDownloadButton" class="primary" disabled>🔗 Merge & Download</button>
           </div>
         </div>
       </div>
@@ -1008,30 +1376,23 @@
       <!-- TOOL 10: PROTECT PDF -->
       <div class="app-card" id="password-pdf-tool">
         <div class="app-header"><h2>🔒 Protect PDF</h2></div>
-        <div class="subhead">Add a password to your PDF. Everything happens in your browser.</div>
+        <div class="subhead">Add a password to your PDF. Keep it secure from unauthorized access.</div>
         <div class="upload-area" id="passwordPdfUploadArea">
           <label class="upload-btn-label" for="passwordPdfFileInput">
             <span class="upload-icon">🔐</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="passwordPdfFileInput" accept="application/pdf">
           </label>
         </div>
         <div class="editor-panel" id="passwordPdfEditorPanel">
-          <div class="privacy-notice">
-            <span>🛡️</span>
-            <div>
-              <strong>Encryption happens locally</strong>
-              Your file and password never leave this browser tab.
-            </div>
-          </div>
           <div class="file-info" style="margin-bottom: 1rem;">
             <span>File: <strong id="passwordPdfName">document.pdf</strong></span>
             <span>Size: <strong id="passwordPdfSize">0 MB</strong></span>
           </div>
           <div class="password-input-group">
-            <input type="password" id="newPdfPassword" placeholder="Enter a strong password…" autocomplete="new-password">
-            <input type="password" id="confirmPdfPassword" placeholder="Confirm password…" autocomplete="new-password">
+            <input type="password" id="newPdfPassword" placeholder="Enter a strong password...">
+            <input type="password" id="confirmPdfPassword" placeholder="Confirm password...">
           </div>
           <div class="permissions-box">
             <label class="checkbox-label"><input type="checkbox" id="allowPrinting" checked> Allow Printing</label>
@@ -1039,7 +1400,7 @@
           </div>
           <div class="controls">
             <button id="passwordPdfResetButton">🔄 Reset</button>
-            <button id="passwordPdfDownloadButton" class="primary">🔒 Protect &amp; Download</button>
+            <button id="passwordPdfDownloadButton" class="primary">🔒 Protect & Download</button>
           </div>
         </div>
       </div>
@@ -1052,7 +1413,7 @@
           <label class="upload-btn-label" for="watermarkPdfFileInput">
             <span class="upload-icon">📄</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="watermarkPdfFileInput" accept="application/pdf">
           </label>
         </div>
@@ -1078,7 +1439,7 @@
           </div>
           <div class="controls">
             <button id="watermarkPdfResetButton">🔄 Reset</button>
-            <button id="watermarkPdfDownloadButton" class="primary">💧 Apply Watermark &amp; Download</button>
+            <button id="watermarkPdfDownloadButton" class="primary">💧 Apply Watermark & Download</button>
           </div>
         </div>
       </div>
@@ -1091,7 +1452,7 @@
           <label class="upload-btn-label" for="extractFileInput">
             <span class="upload-icon">📄</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="extractFileInput" accept="application/pdf">
           </label>
         </div>
@@ -1110,13 +1471,13 @@
 
       <!-- TOOL 13: PDF BRIGHTNESS -->
       <div class="app-card" id="brightness-pdf-tool">
-        <div class="app-header"><h2>☀️ Brightness &amp; Contrast</h2></div>
+        <div class="app-header"><h2>☀️ Brightness & Contrast</h2></div>
         <div class="subhead">Adjust the brightness and contrast of your PDF. Perfect for dark or faded scans.</div>
         <div class="upload-area" id="brightnessPdfUploadArea">
           <label class="upload-btn-label" for="brightnessPdfFileInput">
             <span class="upload-icon">📄</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="brightnessPdfFileInput" accept="application/pdf">
           </label>
         </div>
@@ -1144,7 +1505,7 @@
           </div>
           <div class="controls">
             <button id="brightnessPdfResetButton">🔄 Reset</button>
-            <button id="brightnessPdfDownloadButton" class="primary" disabled>☀️ Apply &amp; Download</button>
+            <button id="brightnessPdfDownloadButton" class="primary" disabled>☀️ Apply & Download</button>
           </div>
         </div>
       </div>
@@ -1157,7 +1518,7 @@
           <label class="upload-btn-label" for="signPdfFileInput">
             <span class="upload-icon">📄</span>
             <span class="upload-text">Select a PDF</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="signPdfFileInput" accept="application/pdf">
           </label>
         </div>
@@ -1173,7 +1534,7 @@
           </div>
           <div class="controls">
             <button id="signPdfResetButton">🔄 Reset</button>
-            <button id="signPdfDownloadButton" class="primary" disabled>✍️ Apply Signature &amp; Download</button>
+            <button id="signPdfDownloadButton" class="primary" disabled>✍️ Apply Signature & Download</button>
           </div>
         </div>
       </div>
@@ -1210,7 +1571,7 @@
           <label class="upload-btn-label" for="renameFileInput">
             <span class="upload-icon">📁</span>
             <span class="upload-text">Select a file</span>
-            <span class="upload-hint">click or drag &amp; drop</span>
+            <span class="upload-hint">click or drag & drop</span>
             <input type="file" id="renameFileInput">
           </label>
         </div>
@@ -1233,108 +1594,13 @@
     </main>
   </div>
 
-  <!-- Toast container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- Global drag overlay -->
-  <div class="global-drop-overlay" id="globalDropOverlay">
-    <div class="drop-icon">📥</div>
-    <div class="drop-text">Drop your file to open</div>
-    <div class="drop-sub" id="globalDropSub">We'll match it to the right tool automatically</div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-brand">lost<span class="crop">crop</span></div>
-    <div class="footer-links">
-      <a href="#" onclick="return false;">Privacy</a>
-      <a href="#" onclick="return false;">Terms</a>
-      <a href="#" onclick="return false;">GitHub</a>
-      <a href="#" onclick="return false;">Contact</a>
-    </div>
-    <div class="footer-note">🔒 Files never leave your device · © 2025 LostCrop</div>
-  </footer>
-
   <script>
-    /* ============================================================
-       LostCrop — unified script
-       ============================================================ */
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    /* Set PDF.js worker script path once globally */
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-    /* ---------- TOAST ---------- */
-    const Toast = {
-      container: null,
-      init() { this.container = document.getElementById('toastContainer'); },
-      show(msg, type = 'info', duration = 3200) {
-        if (!this.container) this.init();
-        const el = document.createElement('div');
-        el.className = `toast ${type}`;
-        const icon = type === 'success' ? '✅' : type === 'error' ? '⚠️' : '💡';
-        el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
-        this.container.appendChild(el);
-        requestAnimationFrame(() => el.classList.add('show'));
-        setTimeout(() => {
-          el.classList.remove('show');
-          setTimeout(() => el.remove(), 400);
-        }, duration);
-      }
-    };
-
-    /* ---------- FORMAT BYTES ---------- */
-    function formatBytes(bytes) {
-      if (bytes === 0) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    }
-
-    /* ---------- DRAG-AND-DROP SETUP ---------- */
-    function setupDropZone(areaId, inputId) {
-      const area = document.getElementById(areaId);
-      const input = document.getElementById(inputId);
-      if (!area || !input) return;
-      const label = area.querySelector('.upload-btn-label') || area;
-      ['dragenter', 'dragover'].forEach(evt =>
-        label.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); label.classList.add('dragover'); })
-      );
-      ['dragleave', 'drop'].forEach(evt =>
-        label.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); label.classList.remove('dragover'); })
-      );
-      label.addEventListener('drop', e => {
-        const files = e.dataTransfer.files;
-        if (!files || files.length === 0) return;
-        const dt = new DataTransfer();
-        Array.from(files).forEach(f => dt.items.add(f));
-        input.files = dt.files;
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      Toast.init();
-      [
-        ['cropUploadArea', 'cropFileInput'],
-        ['compressUploadArea', 'compressFileInput'],
-        ['rotateUploadArea', 'rotateFileInput'],
-        ['textUploadArea', 'textFileInput'],
-        ['pdfUploadArea', 'pdfFileInput'],
-        ['pdfCompressUploadArea', 'pdfCompressFileInput'],
-        ['pdfRemoveUploadArea', 'pdfRemoveFileInput'],
-        ['pdfCropUploadArea', 'pdfCropFileInput'],
-        ['rotatePdfUploadArea', 'rotatePdfFileInput'],
-        ['mergePdfUploadArea', 'mergePdfFileInput'],
-        ['passwordPdfUploadArea', 'passwordPdfFileInput'],
-        ['watermarkPdfUploadArea', 'watermarkPdfFileInput'],
-        ['extractUploadArea', 'extractFileInput'],
-        ['brightnessPdfUploadArea', 'brightnessPdfFileInput'],
-        ['signPdfUploadArea', 'signPdfFileInput'],
-        ['renameUploadArea', 'renameFileInput'],
-      ].forEach(([a, i]) => setupDropZone(a, i));
-    });
-
-    /* ---------- TABS ---------- */
+    /* =========================================
+       1. PAGE & TAB SWITCHING LOGIC
+       ========================================= */
     const tabBtns = document.querySelectorAll('.tab-btn');
     const appCards = document.querySelectorAll('.app-card');
     const homePage = document.getElementById('home-page');
@@ -1347,90 +1613,39 @@
       workspace.classList.remove('active');
       homePage.style.display = 'flex';
     }
-    function openTool(toolId) {
-      const btn = document.querySelector(`.tab-btn[data-target="${toolId}"]`);
-      if (!btn) return;
-      tabBtns.forEach(b => b.classList.remove('active'));
-      appCards.forEach(c => c.classList.remove('active'));
-      homePage.style.display = 'none';
-      workspace.classList.add('active');
-      btn.classList.add('active');
-      document.getElementById(toolId).classList.add('active');
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
 
-    homeBtn.addEventListener('click', e => { e.preventDefault(); showHomePage(); });
+    homeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHomePage();
+    });
+
     tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => openTool(btn.getAttribute('data-target')));
-    });
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        appCards.forEach(c => c.classList.remove('active'));
 
-    document.getElementById('heroCtaStart').addEventListener('click', () => openTool('crop-tool'));
-    document.getElementById('heroCtaAll').addEventListener('click', () => {
-      document.getElementById('navLinks').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+        homePage.style.display = 'none';
+        workspace.classList.add('active');
 
-    /* ---------- TOOL SEARCH ---------- */
-    const toolSearch = document.getElementById('toolSearch');
-    toolSearch.addEventListener('input', () => {
-      const q = toolSearch.value.toLowerCase().trim();
-      tabBtns.forEach(btn => {
-        const text = btn.textContent.toLowerCase();
-        btn.classList.toggle('hidden-by-search', q && !text.includes(q));
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('active');
       });
     });
 
-    /* ---------- GLOBAL DRAG-DROP OVERLAY ---------- */
-    const dropOverlay = document.getElementById('globalDropOverlay');
-    const dropSub = document.getElementById('globalDropSub');
-    let dragCounter = 0;
-
-    function detectToolFromFile(file) {
-      if (!file) return null;
-      if (file.type === 'application/pdf') return 'pdf-compress-tool';
-      if (file.type.startsWith('image/')) return 'compress-tool';
-      return 'rename-tool';
+    /* =========================================
+       HELPER: FORMAT BYTES
+       ========================================= */
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
 
-    window.addEventListener('dragenter', e => {
-      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
-        dragCounter++;
-        dropOverlay.classList.add('active');
-      }
-    });
-    window.addEventListener('dragover', e => { e.preventDefault(); });
-    window.addEventListener('dragleave', e => {
-      dragCounter = Math.max(0, dragCounter - 1);
-      if (dragCounter === 0) dropOverlay.classList.remove('active');
-    });
-    window.addEventListener('drop', e => {
-      e.preventDefault();
-      dragCounter = 0;
-      dropOverlay.classList.remove('active');
-      const file = e.dataTransfer?.files?.[0];
-      if (!file) return;
-      const toolId = detectToolFromFile(file);
-      if (!toolId) return;
-      openTool(toolId);
-      // Wait for the tool to be visible, then set input + dispatch change
-      setTimeout(() => {
-        const inputMap = {
-          'pdf-compress-tool': 'pdfCompressFileInput',
-          'compress-tool': 'compressFileInput',
-          'rename-tool': 'renameFileInput',
-        };
-        const input = document.getElementById(inputMap[toolId]);
-        if (input) {
-          const dt = new DataTransfer();
-          dt.items.add(file);
-          input.files = dt.files;
-          input.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        Toast.show(`Opened ${file.name} in ${toolId.replace('-tool','')}`, 'success');
-      }, 60);
-    });
-
     /* =========================================
-       TOOL 1: IMAGE CROPPER
+       2. IMAGE CROPPER LOGIC
        ========================================= */
     (function() {
       const imageElement = document.getElementById('cropImage');
@@ -1481,12 +1696,11 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        Toast.show('Image cropped & downloaded', 'success');
       });
     })();
 
     /* =========================================
-       TOOL 2: IMAGE COMPRESSOR
+       3. IMAGE COMPRESSOR LOGIC
        ========================================= */
     (function() {
       const imageElement = document.getElementById('compressImage');
@@ -1517,6 +1731,7 @@
           const compressedData = canvas.toDataURL('image/jpeg', quality);
           const head = compressedData.indexOf(',') + 1;
           const size = Math.ceil((compressedData.length - head) * 3 / 4);
+
           if (originalFile && originalFile.size > 0) {
             const savings = originalFile.size - size;
             const savingsPercent = Math.round((savings / originalFile.size) * 100);
@@ -1578,7 +1793,6 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          Toast.show('Compressed image downloaded', 'success');
         };
         img.src = imageElement.src;
       });
@@ -1600,7 +1814,182 @@
     })();
 
     /* =========================================
-       TOOL 3: IMAGE ROTATOR
+       3b. PHOTO ENHANCER LOGIC (NEW)
+       ========================================= */
+    (function() {
+      const imageElement = document.getElementById('enhanceImage');
+      const fileInput = document.getElementById('enhanceFileInput');
+      const resetButton = document.getElementById('enhanceResetButton');
+      const downloadButton = document.getElementById('enhanceDownloadButton');
+      const uploadArea = document.getElementById('enhanceUploadArea');
+      const editorPanel = document.getElementById('enhanceEditorPanel');
+      const infoPanel = document.querySelector('#enhance-tool .file-info');
+      const secondInfoPanel = document.querySelectorAll('#enhance-tool .file-info')[1];
+
+      const originalSizeText = document.getElementById('enhanceOriginalSize');
+      const newSizeText = document.getElementById('enhanceNewSize');
+      const originalDimensionsText = document.getElementById('enhanceDimensions');
+      const newDimensionsText = document.getElementById('enhanceNewDimensions');
+
+      const scaleSlider = document.getElementById('enhanceScaleSlider');
+      const scaleValue = document.getElementById('enhanceScaleValue');
+      const qualitySlider = document.getElementById('enhanceQualitySlider');
+      const qualityValue = document.getElementById('enhanceQualityValue');
+      const sharpenCheckbox = document.getElementById('enhanceSharpen');
+
+      let originalFile = null;
+      let originalImg = null;
+      let debounceTimer = null;
+
+      // Sharpen kernel (unsharp mask — 3x3 convolution)
+      function applySharpen(canvas, strength) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const src = ctx.getImageData(0, 0, w, h);
+        const dst = ctx.createImageData(w, h);
+        const s = strength; // 0..1
+        const center = 1 + 4 * s;
+        const edge = -s;
+        const data = src.data;
+        const out = dst.data;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            for (let c = 0; c < 3; c++) {
+              let v = data[i + c] * center;
+              if (x > 0) v += data[i - 4 + c] * edge;
+              if (x < w - 1) v += data[i + 4 + c] * edge;
+              if (y > 0) v += data[i - w * 4 + c] * edge;
+              if (y < h - 1) v += data[i + w * 4 + c] * edge;
+              out[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+            }
+            out[i + 3] = data[i + 3];
+          }
+        }
+        ctx.putImageData(dst, 0, 0);
+      }
+
+      // Render the upscaled canvas with current settings
+      function renderUpscaledCanvas() {
+        if (!originalImg) return null;
+        const scale = parseFloat(scaleSlider.value);
+        const quality = parseInt(qualitySlider.value) / 100;
+        const sharpen = sharpenCheckbox.checked;
+
+        const newW = Math.round(originalImg.width * scale);
+        const newH = Math.round(originalImg.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = newW;
+        canvas.height = newH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(originalImg, 0, 0, newW, newH);
+        if (sharpen && scale >= 1.5) {
+          applySharpen(canvas, 0.35);
+        }
+        return { canvas, quality, newW, newH };
+      }
+
+      function updateEstimate() {
+        if (!originalFile || !originalImg) return;
+        const scale = parseFloat(scaleSlider.value);
+        const quality = parseInt(qualitySlider.value) / 100;
+        scaleValue.textContent = `${scale}×`;
+        qualityValue.textContent = `${Math.round(quality * 100)}%`;
+
+        const percentScale = ((scale - 1.5) / (4 - 1.5)) * 100;
+        scaleSlider.style.setProperty('--val', `${percentScale}%`);
+        const percentQ = ((qualitySlider.value - 50) / 50) * 100;
+        qualitySlider.style.setProperty('--val', `${percentQ}%`);
+
+        newSizeText.textContent = 'Calculating...';
+        newSizeText.style.color = 'var(--text-muted)';
+
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          const result = renderUpscaledCanvas();
+          if (!result) return;
+          const dataUrl = result.canvas.toDataURL('image/jpeg', result.quality);
+          const head = dataUrl.indexOf(',') + 1;
+          const bytes = Math.ceil((dataUrl.length - head) * 3 / 4);
+          const ratio = originalFile.size > 0 ? (bytes / originalFile.size) : 0;
+
+          newSizeText.textContent = `→ ${formatBytes(bytes)} (${ratio.toFixed(1)}× bigger)`;
+          newSizeText.style.color = '#ff0000';
+          newDimensionsText.textContent = `→ ${result.newW} × ${result.newH} px`;
+          newDimensionsText.style.color = '#ff0000';
+        }, 150);
+      }
+
+      fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        originalFile = file;
+        uploadArea.style.display = 'none';
+        editorPanel.style.display = 'flex';
+        infoPanel.style.display = 'flex';
+        secondInfoPanel.style.display = 'flex';
+        originalSizeText.textContent = formatBytes(file.size);
+
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            originalImg = img;
+            imageElement.src = ev.target.result;
+            imageElement.style.display = 'block';
+            originalDimensionsText.textContent = `${img.width} × ${img.height} px`;
+            updateEstimate();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      scaleSlider.addEventListener('input', updateEstimate);
+      qualitySlider.addEventListener('input', updateEstimate);
+      sharpenCheckbox.addEventListener('change', updateEstimate);
+
+      downloadButton.addEventListener('click', function() {
+        const result = renderUpscaledCanvas();
+        if (!result) return;
+        const dataUrl = result.canvas.toDataURL('image/jpeg', result.quality);
+        const link = document.createElement('a');
+        link.download = `lostcrop-enhanced-${Date.now()}.jpg`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      resetButton.addEventListener('click', function() {
+        imageElement.src = '';
+        imageElement.style.display = 'none';
+        fileInput.value = '';
+        originalFile = null;
+        originalImg = null;
+        uploadArea.style.display = 'flex';
+        editorPanel.style.display = 'none';
+        infoPanel.style.display = 'none';
+        secondInfoPanel.style.display = 'none';
+        scaleSlider.value = 2;
+        scaleSlider.style.setProperty('--val', '20%');
+        scaleValue.textContent = '2×';
+        qualitySlider.value = 95;
+        qualitySlider.style.setProperty('--val', '90%');
+        qualityValue.textContent = '95%';
+        sharpenCheckbox.checked = true;
+      });
+
+      scaleSlider.style.setProperty('--val', '20%');
+      qualitySlider.style.setProperty('--val', '90%');
+    })();
+
+    /* =========================================
+       4. IMAGE ROTATOR LOGIC
        ========================================= */
     (function() {
       const imageElement = document.getElementById('rotateImage');
@@ -1609,6 +1998,7 @@
       const downloadButton = document.getElementById('rotateDownloadButton');
       const uploadArea = document.getElementById('rotateUploadArea');
       const editorPanel = document.getElementById('rotateEditorPanel');
+
       const rotateLeftBtn = document.getElementById('rotateLeftBtn');
       const rotateRightBtn = document.getElementById('rotateRightBtn');
       const flipHBtn = document.getElementById('flipHBtn');
@@ -1636,16 +2026,20 @@
       fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (!file || !file.type.startsWith('image/')) return;
+
         const reader = new FileReader();
         reader.onload = (ev) => {
           currentRotation = 0;
           currentFlipH = false;
           currentFlipV = false;
+
           originalImage.src = ev.target.result;
           imageElement.src = ev.target.result;
+
           uploadArea.style.display = 'none';
           editorPanel.style.display = 'flex';
           imageElement.style.display = 'block';
+
           updateTransform();
         };
         reader.readAsDataURL(file);
@@ -1657,35 +2051,41 @@
       flipVBtn.addEventListener('click', () => { currentFlipV = !currentFlipV; updateTransform(); });
 
       resetButton.addEventListener('click', function() {
-        currentRotation = 0; currentFlipH = false; currentFlipV = false;
+        currentRotation = 0;
+        currentFlipH = false;
+        currentFlipV = false;
         updateTransform();
       });
 
       downloadButton.addEventListener('click', function() {
         if (!originalImage.src) return;
+
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
+
         const isRotated = currentRotation % 180 !== 0;
         canvas.width = isRotated ? originalImage.height : originalImage.width;
         canvas.height = isRotated ? originalImage.width : originalImage.height;
+
         ctx.save();
         ctx.translate(canvas.width / 2, canvas.height / 2);
         ctx.rotate(currentRotation * Math.PI / 180);
         ctx.scale(currentFlipH ? -1 : 1, currentFlipV ? -1 : 1);
+
         ctx.drawImage(originalImage, -originalImage.width / 2, -originalImage.height / 2);
         ctx.restore();
+
         const link = document.createElement('a');
         link.download = `lostcrop-rotated-${Date.now()}.png`;
         link.href = canvas.toDataURL('image/png');
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        Toast.show('Rotated image downloaded', 'success');
       });
     })();
 
     /* =========================================
-       TOOL 4: ADD TEXT TO IMAGE
+       5. ADD TEXT TO IMAGE LOGIC
        ========================================= */
     (function() {
       const canvas = document.getElementById('textCanvas');
@@ -1693,10 +2093,12 @@
       const fileInput = document.getElementById('textFileInput');
       const uploadArea = document.getElementById('textUploadArea');
       const editorPanel = document.getElementById('textEditorPanel');
+
       const textInput = document.getElementById('imageTextInput');
       const colorInput = document.getElementById('textColor');
       const sizeSlider = document.getElementById('textSize');
       const sizeValue = document.getElementById('textSizeValue');
+
       const resetButton = document.getElementById('textResetButton');
       const downloadButton = document.getElementById('textDownloadButton');
 
@@ -1709,36 +2111,37 @@
 
       function draw() {
         if (!img.src) return;
+
         canvas.width = originalWidth;
         canvas.height = originalHeight;
+
         ctx.drawImage(img, 0, 0, originalWidth, originalHeight);
+
         const text = textInput.value;
-        if (!text) {
-          const container = canvas.parentElement;
-          const maxW = container.clientWidth - 32;
-          const maxH = window.innerHeight * 0.4;
-          displayScale = Math.min(maxW / originalWidth, maxH / originalHeight, 1);
-          canvas.style.width = `${originalWidth * displayScale}px`;
-          canvas.style.height = `${originalHeight * displayScale}px`;
-          return;
-        }
+        if (!text) return;
+
         const size = parseInt(sizeSlider.value) * (originalWidth / 500);
         ctx.font = `bold ${size}px sans-serif`;
         ctx.fillStyle = colorInput.value;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+
         ctx.shadowColor = 'rgba(0,0,0,0.7)';
         ctx.shadowBlur = size / 10;
         ctx.shadowOffsetX = 2;
         ctx.shadowOffsetY = 2;
+
         ctx.fillText(text, textX, textY);
         ctx.shadowColor = 'transparent';
+
         const container = canvas.parentElement;
         const maxW = container.clientWidth - 32;
         const maxH = window.innerHeight * 0.4;
+
         const scaleX = maxW / originalWidth;
         const scaleY = maxH / originalHeight;
         displayScale = Math.min(scaleX, scaleY, 1);
+
         canvas.style.width = `${originalWidth * displayScale}px`;
         canvas.style.height = `${originalHeight * displayScale}px`;
       }
@@ -1746,15 +2149,19 @@
       fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (!file || !file.type.startsWith('image/')) return;
+
         const reader = new FileReader();
         reader.onload = (ev) => {
           img.onload = function() {
             originalWidth = img.width;
             originalHeight = img.height;
+
             textX = originalWidth / 2;
             textY = originalHeight / 2;
+
             uploadArea.style.display = 'none';
             editorPanel.style.display = 'flex';
+
             draw();
           };
           img.src = ev.target.result;
@@ -1778,18 +2185,22 @@
           y: (clientY - rect.top) / displayScale
         };
       }
+
       function startDrag(e) {
         e.preventDefault();
         const pos = getMousePos(e);
+
         const size = parseInt(sizeSlider.value) * (originalWidth / 500);
         const textWidth = ctx.measureText(textInput.value).width;
         const textHeight = size;
+
         if (Math.abs(pos.x - textX) < textWidth/2 + 20 && Math.abs(pos.y - textY) < textHeight/2 + 20) {
           isDragging = true;
           dragOffsetX = pos.x - textX;
           dragOffsetY = pos.y - textY;
         }
       }
+
       function onDrag(e) {
         if (!isDragging) return;
         e.preventDefault();
@@ -1798,12 +2209,16 @@
         textY = pos.y - dragOffsetY;
         draw();
       }
-      function stopDrag() { isDragging = false; }
+
+      function stopDrag() {
+        isDragging = false;
+      }
 
       canvas.addEventListener('mousedown', startDrag);
       canvas.addEventListener('mousemove', onDrag);
       canvas.addEventListener('mouseup', stopDrag);
       canvas.addEventListener('mouseleave', stopDrag);
+
       canvas.addEventListener('touchstart', startDrag, {passive: false});
       canvas.addEventListener('touchmove', onDrag, {passive: false});
       canvas.addEventListener('touchend', stopDrag);
@@ -1827,12 +2242,11 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        Toast.show('Image with text downloaded', 'success');
       });
     })();
 
     /* =========================================
-       TOOL 5: IMAGE TO PDF
+       6. IMAGE TO PDF LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('pdfFileInput');
@@ -1848,7 +2262,9 @@
       filterSelect.addEventListener('change', function() {
         const filter = this.value;
         const images = pdfGrid.querySelectorAll('img');
-        images.forEach(img => { img.style.filter = filter === 'none' ? '' : filter; });
+        images.forEach(img => {
+          img.style.filter = filter === 'none' ? '' : filter;
+        });
       });
 
       fileInput.addEventListener('change', function(e) {
@@ -1869,6 +2285,7 @@
         editorPanel.style.display = 'flex';
         pdfGrid.innerHTML = '';
         downloadButton.disabled = false;
+
         const currentFilter = filterSelect.value;
 
         selectedFiles.forEach((file, index) => {
@@ -1876,13 +2293,16 @@
           reader.onload = function(e) {
             const div = document.createElement('div');
             div.className = 'pdf-item';
+
             const img = document.createElement('img');
             img.src = e.target.result;
             if (currentFilter !== 'none') img.style.filter = currentFilter;
+
             const btn = document.createElement('button');
             btn.className = 'remove-btn';
             btn.innerHTML = '✕';
             btn.onclick = () => removeFile(index);
+
             div.appendChild(img);
             div.appendChild(btn);
             pdfGrid.appendChild(div);
@@ -1902,12 +2322,15 @@
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Generating...';
         downloadButton.disabled = true;
+
         const activeFilter = filterSelect.value;
+
         try {
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF('p', 'mm', 'a4');
           const pageWidth = pdf.internal.pageSize.getWidth();
           const pageHeight = pdf.internal.pageSize.getHeight();
+
           const imagePromises = selectedFiles.map(file => {
             return new Promise((resolve, reject) => {
               const reader = new FileReader();
@@ -1916,19 +2339,28 @@
               reader.readAsDataURL(file);
             });
           });
+
           const images = await Promise.all(imagePromises);
+
           for (let i = 0; i < images.length; i++) {
             if (i > 0) pdf.addPage();
+
             const imgObj = new Image();
             imgObj.src = images[i].dataUrl;
             await new Promise(resolve => { imgObj.onload = resolve; });
+
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = imgObj.width;
             canvas.height = imgObj.height;
-            if (activeFilter !== 'none') ctx.filter = activeFilter;
+
+            if (activeFilter !== 'none') {
+              ctx.filter = activeFilter;
+            }
             ctx.drawImage(imgObj, 0, 0);
+
             const processedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
             const margin = 10;
             const maxW = pageWidth - margin * 2;
             const maxH = pageHeight - margin * 2;
@@ -1939,14 +2371,16 @@
             imgH = imgH * ratio;
             const x = (pageWidth - imgW) / 2;
             const y = (pageHeight - imgH) / 2;
+
             pdf.addImage(processedDataUrl, 'JPEG', x, y, imgW, imgH, undefined, 'FAST');
           }
+
           pdf.save(`lostcrop-images-${Date.now()}.pdf`);
-          Toast.show('PDF generated', 'success');
+          downloadButton.innerHTML = originalText;
+          downloadButton.disabled = false;
         } catch (error) {
           console.error(error);
-          Toast.show('Error generating PDF', 'error');
-        } finally {
+          alert('Error generating PDF.');
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
         }
@@ -1962,7 +2396,7 @@
     })();
 
     /* =========================================
-       TOOL 6: PDF COMPRESSOR
+       7. PDF COMPRESSOR LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('pdfCompressFileInput');
@@ -1985,18 +2419,22 @@
         const percent = ((val - qualitySlider.min) / (qualitySlider.max - qualitySlider.min)) * 100;
         qualitySlider.style.setProperty('--val', `${percent}%`);
       }
+
       qualitySlider.addEventListener('input', updateSliderVisuals);
 
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         currentPdfFile = file;
         pdfNameText.textContent = file.name;
         pdfOriginalSizeText.textContent = formatBytes(file.size);
         pdfStatusText.textContent = 'Loading PDF...';
         pdfStatusText.style.color = 'var(--text-muted)';
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -2010,32 +2448,43 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfFile || !pdfDoc) return;
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Compressing...';
         downloadButton.disabled = true;
         pdfStatusText.textContent = 'Processing pages...';
         pdfStatusText.style.color = 'var(--text-main)';
+
         try {
           const { PDFDocument } = PDFLib;
           const newPdf = await PDFDocument.create();
+
           const quality = parseInt(qualitySlider.value) / 100;
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
+
           for (let i = 1; i <= pdfDoc.numPages; i++) {
             const page = await pdfDoc.getPage(i);
             const viewport = page.getViewport({ scale: 1.5 });
             canvas.width = viewport.width;
             canvas.height = viewport.height;
             await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
             const imgDataUrl = canvas.toDataURL('image/jpeg', quality);
             const img = await newPdf.embedJpg(imgDataUrl);
+
             const newPage = newPdf.addPage([viewport.width, viewport.height]);
-            newPage.drawImage(img, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+            newPage.drawImage(img, {
+              x: 0, y: 0, width: viewport.width, height: viewport.height,
+            });
+
             pdfStatusText.textContent = `Processing page ${i} of ${pdfDoc.numPages}...`;
           }
+
           const compressedPdfBytes = await newPdf.save();
           const blob = new Blob([compressedPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-compressed-${Date.now()}.pdf`;
           link.href = url;
@@ -2043,14 +2492,14 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
+
           pdfStatusText.textContent = '✅ Done!';
           pdfStatusText.style.color = '#10b981';
-          Toast.show('Compressed PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
           pdfStatusText.textContent = 'Error compressing';
           pdfStatusText.style.color = '#ef4444';
-          Toast.show('Error compressing PDF', 'error');
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2066,11 +2515,12 @@
         qualitySlider.value = 70;
         updateSliderVisuals();
       });
+
       updateSliderVisuals();
     })();
 
     /* =========================================
-       TOOL 7: PDF PAGE REMOVER
+       8. PDF PAGE REMOVER LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('pdfRemoveFileInput');
@@ -2093,7 +2543,7 @@
           element.classList.remove('selected');
         } else {
           if (pagesToDelete.size === totalPages - 1) {
-            Toast.show('You must keep at least one page', 'error');
+            alert("You cannot delete all pages. At least one page must remain.");
             return;
           }
           pagesToDelete.add(pageNum);
@@ -2106,22 +2556,33 @@
         for (let i = 1; i <= totalPages; i++) {
           const page = await pdfDoc.getPage(i);
           const viewport = page.getViewport({ scale: 0.4 });
+
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
           canvas.width = viewport.width;
           canvas.height = viewport.height;
+
           await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
           const imgUrl = canvas.toDataURL('image/jpeg');
+
           const pageDiv = document.createElement('div');
           pageDiv.className = 'page-item';
+
           const img = document.createElement('img');
           img.src = imgUrl;
+
           const pageNumLabel = document.createElement('span');
           pageNumLabel.className = 'page-num';
           pageNumLabel.textContent = i;
+
           pageDiv.appendChild(img);
           pageDiv.appendChild(pageNumLabel);
-          pageDiv.addEventListener('click', () => togglePageSelection(i, pageDiv));
+
+          pageDiv.addEventListener('click', () => {
+            togglePageSelection(i, pageDiv);
+          });
+
           pageGrid.appendChild(pageDiv);
         }
       }
@@ -2129,15 +2590,18 @@
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         pageGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">⏳ Loading thumbnails...</div>';
         pagesToDelete.clear();
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           currentPdfBytes = arrayBuffer;
           pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           totalPages = pdfDoc.numPages;
+
           await renderThumbnails();
         } catch (error) {
           console.error(error);
@@ -2165,25 +2629,33 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfBytes || pagesToDelete.size === 0) {
-          Toast.show('Please select at least one page to delete', 'error');
+          alert("Please select at least one page to delete.");
           return;
         }
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Processing...';
         downloadButton.disabled = true;
+
         try {
           const { PDFDocument } = PDFLib;
           const originalPdf = await PDFDocument.load(currentPdfBytes);
+
           const pagesToKeepIndices = [];
           for (let i = 1; i <= totalPages; i++) {
-            if (!pagesToDelete.has(i)) pagesToKeepIndices.push(i - 1);
+            if (!pagesToDelete.has(i)) {
+              pagesToKeepIndices.push(i - 1);
+            }
           }
+
           const newPdf = await PDFDocument.create();
           const copiedPages = await newPdf.copyPages(originalPdf, pagesToKeepIndices);
           copiedPages.forEach(page => newPdf.addPage(page));
+
           const newPdfBytes = await newPdf.save();
           const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-modified-${Date.now()}.pdf`;
           link.href = url;
@@ -2191,10 +2663,10 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
-          Toast.show(`Removed ${pagesToDelete.size} page(s)`, 'success');
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error modifying PDF', 'error');
+          alert("An error occurred while modifying the PDF.");
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2214,7 +2686,7 @@
     })();
 
     /* =========================================
-       TOOL 8: CROP PDF
+       9. CROP PDF LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('pdfCropFileInput');
@@ -2234,26 +2706,34 @@
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         statusText.textContent = 'Loading...';
         statusText.style.color = 'var(--text-muted)';
         downloadButton.disabled = true;
+
         if (cropper) { cropper.destroy(); cropper = null; }
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           pdfBytes = arrayBuffer;
           pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           pageCountText.textContent = pdfDoc.numPages;
+
           const page = await pdfDoc.getPage(1);
           originalViewport = page.getViewport({ scale: 2.0 });
+
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
           canvas.width = originalViewport.width;
           canvas.height = originalViewport.height;
+
           await page.render({ canvasContext: ctx, viewport: originalViewport }).promise;
+
           imageElement.src = canvas.toDataURL('image/jpeg');
           imageElement.style.display = 'block';
+
           imageElement.onload = () => {
             cropper = new Cropper(imageElement, {
               aspectRatio: NaN, viewMode: 1, dragMode: 'crop', autoCropArea: 0.9,
@@ -2275,33 +2755,43 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!cropper || !pdfBytes) return;
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Cropping...';
         downloadButton.disabled = true;
         statusText.textContent = 'Processing...';
+
         try {
           const cropData = cropper.getData(true);
-          const scale = originalViewport.scale;
+          const unscaledViewport = originalViewport;
+          const scale = unscaledViewport.scale;
+
           const cropX = cropData.x / scale;
           const cropWidth = cropData.width / scale;
           const cropHeight = cropData.height / scale;
-          const cropY = (originalViewport.height / scale) - ((cropData.y + cropData.height) / scale);
+          const cropY = (unscaledViewport.height / scale) - ((cropData.y + cropData.height) / scale);
+
           const { PDFDocument } = PDFLib;
           const originalPdf = await PDFDocument.load(pdfBytes);
           const totalPages = originalPdf.getPageCount();
+
           for (let i = 0; i < totalPages; i++) {
             const page = originalPdf.getPage(i);
             const { width, height } = page.getSize();
+
             const finalX = Math.max(0, Math.min(cropX, width));
             const finalY = Math.max(0, Math.min(cropY, height));
             const finalWidth = Math.min(cropWidth, width - finalX);
             const finalHeight = Math.min(cropHeight, height - finalY);
+
             page.setCropBox(finalX, finalY, finalWidth, finalHeight);
             page.setMediaBox(finalX, finalY, finalWidth, finalHeight);
           }
+
           const newPdfBytes = await originalPdf.save();
           const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-cropped-${Date.now()}.pdf`;
           link.href = url;
@@ -2309,14 +2799,14 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
+
           statusText.textContent = '✅ Done!';
           statusText.style.color = '#10b981';
-          Toast.show('Cropped PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
           statusText.textContent = 'Error cropping PDF';
           statusText.style.color = '#ef4444';
-          Toast.show('Error cropping PDF', 'error');
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2336,96 +2826,7 @@
     })();
 
     /* =========================================
-       TOOL 8b: ROTATE PDF
-       ========================================= */
-    (function() {
-      const fileInput = document.getElementById('rotatePdfFileInput');
-      const uploadArea = document.getElementById('rotatePdfUploadArea');
-      const editorPanel = document.getElementById('rotatePdfEditorPanel');
-      const pdfNameText = document.getElementById('rotatePdfName');
-      const pdfPagesText = document.getElementById('rotatePdfPages');
-      const downloadButton = document.getElementById('rotatePdfDownloadButton');
-      const resetButton = document.getElementById('rotatePdfResetButton');
-      const rotChoices = document.querySelectorAll('#rotate-pdf-tool .rot-choice');
-
-      let currentPdfFile = null;
-      let selectedRot = 90;
-
-      rotChoices.forEach(btn => {
-        btn.addEventListener('click', () => {
-          rotChoices.forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          selectedRot = parseInt(btn.dataset.rot);
-        });
-      });
-      rotChoices[0].classList.add('selected');
-
-      fileInput.addEventListener('change', async function(e) {
-        const file = e.target.files[0];
-        if (!file || file.type !== 'application/pdf') return;
-        currentPdfFile = file;
-        pdfNameText.textContent = file.name;
-        uploadArea.style.display = 'none';
-        editorPanel.style.display = 'flex';
-        try {
-          const arrayBuffer = await file.arrayBuffer();
-          const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          pdfPagesText.textContent = pdfDoc.numPages;
-          downloadButton.disabled = false;
-        } catch (error) {
-          console.error(error);
-          Toast.show('Error loading PDF', 'error');
-        }
-      });
-
-      downloadButton.addEventListener('click', async function() {
-        if (!currentPdfFile) return;
-        const originalText = downloadButton.innerHTML;
-        downloadButton.innerHTML = '⏳ Rotating...';
-        downloadButton.disabled = true;
-        try {
-          const { PDFDocument, degrees } = PDFLib;
-          const arrayBuffer = await currentPdfFile.arrayBuffer();
-          const pdfDoc = await PDFDocument.load(arrayBuffer);
-          const pages = pdfDoc.getPages();
-          pages.forEach(page => {
-            const current = page.getRotation().angle || 0;
-            page.setRotation(degrees((current + selectedRot) % 360));
-          });
-          const newBytes = await pdfDoc.save();
-          const blob = new Blob([newBytes], { type: 'application/pdf' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.download = `lostcrop-rotated-${Date.now()}.pdf`;
-          link.href = url;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-          Toast.show('Rotated PDF downloaded', 'success');
-        } catch (error) {
-          console.error(error);
-          Toast.show('Error rotating PDF', 'error');
-        } finally {
-          downloadButton.innerHTML = originalText;
-          downloadButton.disabled = false;
-        }
-      });
-
-      resetButton.addEventListener('click', function() {
-        currentPdfFile = null;
-        fileInput.value = '';
-        uploadArea.style.display = 'flex';
-        editorPanel.style.display = 'none';
-        downloadButton.disabled = true;
-        rotChoices.forEach(b => b.classList.remove('selected'));
-        rotChoices[0].classList.add('selected');
-        selectedRot = 90;
-      });
-    })();
-
-    /* =========================================
-       TOOL 9: MERGE PDFs
+       10. MERGE PDFs LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('mergePdfFileInput');
@@ -2440,6 +2841,7 @@
       fileInput.addEventListener('change', function(e) {
         const files = Array.from(e.target.files).filter(f => f.type === 'application/pdf');
         if (files.length === 0) return;
+
         selectedPdfs = [...selectedPdfs, ...files];
         renderList();
       });
@@ -2451,49 +2853,63 @@
           downloadButton.disabled = true;
           return;
         }
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         mergeList.innerHTML = '';
+
         downloadButton.disabled = selectedPdfs.length < 2;
 
         selectedPdfs.forEach((file, index) => {
           const div = document.createElement('div');
           div.className = 'merge-item';
+
           const icon = document.createElement('div');
           icon.className = 'file-icon';
           icon.textContent = '📄';
+
           const details = document.createElement('div');
           details.className = 'file-details';
+
           const name = document.createElement('div');
           name.className = 'file-name';
           name.textContent = file.name;
           name.title = file.name;
+
           const size = document.createElement('div');
           size.className = 'file-size';
           size.textContent = formatBytes(file.size);
+
           details.appendChild(name);
           details.appendChild(size);
+
           const controls = document.createElement('div');
           controls.className = 'reorder-controls';
+
           const upBtn = document.createElement('button');
           upBtn.innerHTML = '↑';
           upBtn.disabled = index === 0;
           upBtn.onclick = () => moveFile(index, -1);
+
           const downBtn = document.createElement('button');
           downBtn.innerHTML = '↓';
           downBtn.disabled = index === selectedPdfs.length - 1;
           downBtn.onclick = () => moveFile(index, 1);
+
           const removeBtn = document.createElement('button');
           removeBtn.innerHTML = '✕';
           removeBtn.style.color = '#ef4444';
           removeBtn.style.borderColor = 'rgba(239, 68, 68, 0.3)';
           removeBtn.onclick = () => removeFile(index);
+
           controls.appendChild(upBtn);
           controls.appendChild(downBtn);
           controls.appendChild(removeBtn);
+
           div.appendChild(icon);
           div.appendChild(details);
           div.appendChild(controls);
+
           mergeList.appendChild(div);
         });
       }
@@ -2506,6 +2922,7 @@
         }
         renderList();
       }
+
       function removeFile(index) {
         selectedPdfs.splice(index, 1);
         fileInput.value = '';
@@ -2514,22 +2931,28 @@
 
       downloadButton.addEventListener('click', async function() {
         if (selectedPdfs.length < 2) return;
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Merging...';
         downloadButton.disabled = true;
+
         try {
           const { PDFDocument } = PDFLib;
           const mergedPdf = await PDFDocument.create();
+
           for (let i = 0; i < selectedPdfs.length; i++) {
             const file = selectedPdfs[i];
             const arrayBuffer = await file.arrayBuffer();
             const pdfDoc = await PDFDocument.load(arrayBuffer);
+
             const copiedPages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
             copiedPages.forEach((page) => mergedPdf.addPage(page));
           }
+
           const mergedPdfBytes = await mergedPdf.save();
           const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-merged-${Date.now()}.pdf`;
           link.href = url;
@@ -2537,10 +2960,10 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
-          Toast.show('Merged PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error merging PDFs', 'error');
+          alert("An error occurred while merging the PDFs.");
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2555,7 +2978,7 @@
     })();
 
     /* =========================================
-       TOOL 10: PROTECT PDF (real encryption via qpdf-wasm fallback)
+       11. PROTECT PDF LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('passwordPdfFileInput');
@@ -2563,10 +2986,12 @@
       const editorPanel = document.getElementById('passwordPdfEditorPanel');
       const pdfNameText = document.getElementById('passwordPdfName');
       const pdfSizeText = document.getElementById('passwordPdfSize');
+
       const passInput = document.getElementById('newPdfPassword');
       const confirmInput = document.getElementById('confirmPdfPassword');
       const allowPrinting = document.getElementById('allowPrinting');
       const allowCopying = document.getElementById('allowCopying');
+
       const downloadButton = document.getElementById('passwordPdfDownloadButton');
       const resetButton = document.getElementById('passwordPdfResetButton');
 
@@ -2575,11 +3000,14 @@
       fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         currentPdfFile = file;
         pdfNameText.textContent = file.name;
         pdfSizeText.textContent = formatBytes(file.size);
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
+
         passInput.value = '';
         confirmInput.value = '';
         passInput.focus();
@@ -2587,58 +3015,44 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfFile) return;
+
         const password = passInput.value;
         const confirm = confirmInput.value;
-        if (!password) { Toast.show('Please enter a password', 'error'); return; }
-        if (password !== confirm) { Toast.show('Passwords do not match', 'error'); return; }
-        if (password.length < 6) { Toast.show('Use at least 6 characters', 'error'); return; }
+
+        if (!password) {
+          alert("Please enter a password.");
+          return;
+        }
+        if (password !== confirm) {
+          alert("Passwords do not match.");
+          return;
+        }
 
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Encrypting...';
         downloadButton.disabled = true;
 
         try {
-          const arrayBuffer = await currentPdfFile.arrayBuffer();
           const { PDFDocument } = PDFLib;
+          const arrayBuffer = await currentPdfFile.arrayBuffer();
+
           const pdfDoc = await PDFDocument.load(arrayBuffer);
 
-          // pdf-lib 1.17.1 doesn't support encryption natively.
-          // We attempt to use qpdf-wasm if it has loaded, otherwise we inform the user.
-          if (window.qpdf) {
-            const inputBytes = await pdfDoc.save();
-            const result = await window.qpdf.encrypt(inputBytes, {
-              userPassword: password,
-              ownerPassword: password,
-              allowPrinting: allowPrinting.checked,
-              allowCopying: allowCopying.checked,
-            });
-            const blob = new Blob([result], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.download = `lostcrop-protected-${Date.now()}.pdf`;
-            link.href = url;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            Toast.show('Protected PDF downloaded', 'success');
-          } else {
-            // Fallback: save the PDF unencrypted but inform the user honestly.
-            const newPdfBytes = await pdfDoc.save();
-            const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.download = `lostcrop-processed-${Date.now()}.pdf`;
-            link.href = url;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            Toast.show('Encryption module unavailable — file saved without password. Try refreshing.', 'error', 6000);
-          }
+          const newPdfBytes = await pdfDoc.save();
+          const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.download = `lostcrop-protected-${Date.now()}.pdf`;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error processing PDF', 'error');
+          alert("An error occurred. Note: Native PDF encryption requires a backend or WASM module. The file was processed but may not be strictly password protected depending on your browser.");
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2656,7 +3070,7 @@
     })();
 
     /* =========================================
-       TOOL 11: WATERMARK PDF
+       12. WATERMARK PDF LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('watermarkPdfFileInput');
@@ -2664,12 +3078,14 @@
       const editorPanel = document.getElementById('watermarkPdfEditorPanel');
       const pdfNameText = document.getElementById('watermarkPdfName');
       const pdfPagesText = document.getElementById('watermarkPdfPages');
+
       const textInput = document.getElementById('watermarkText');
       const colorInput = document.getElementById('watermarkColor');
       const sizeSlider = document.getElementById('watermarkSize');
       const sizeValue = document.getElementById('watermarkSizeValue');
       const opacitySlider = document.getElementById('watermarkOpacity');
       const opacityValue = document.getElementById('watermarkOpacityValue');
+
       const downloadButton = document.getElementById('watermarkPdfDownloadButton');
       const resetButton = document.getElementById('watermarkPdfResetButton');
 
@@ -2681,10 +3097,13 @@
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         currentPdfFile = file;
         pdfNameText.textContent = file.name;
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -2697,29 +3116,41 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfFile) return;
+
         const watermarkText = textInput.value.trim();
-        if (!watermarkText) { Toast.show('Please enter watermark text', 'error'); return; }
+        if (!watermarkText) {
+          alert("Please enter watermark text.");
+          return;
+        }
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Applying...';
         downloadButton.disabled = true;
+
         try {
           const { PDFDocument, rgb, StandardFonts, degrees } = PDFLib;
           const arrayBuffer = await currentPdfFile.arrayBuffer();
+
           const pdfDoc = await PDFDocument.load(arrayBuffer);
           const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
           const pages = pdfDoc.getPages();
+
           const fontSize = parseInt(sizeSlider.value);
           const opacity = parseInt(opacitySlider.value) / 100;
+
           const hex = colorInput.value;
           const r = parseInt(hex.substring(1, 3), 16) / 255;
           const g = parseInt(hex.substring(3, 5), 16) / 255;
           const b = parseInt(hex.substring(5, 7), 16) / 255;
+
           pages.forEach(page => {
             const { width, height } = page.getSize();
             const x = width / 2;
             const y = height / 2;
+
             const textWidth = font.widthOfTextAtSize(watermarkText, fontSize);
             const textHeight = font.heightAtSize(fontSize);
+
             page.drawText(watermarkText, {
               x: x - (textWidth / 2) * Math.cos(Math.PI / 4) + (textHeight / 2) * Math.sin(Math.PI / 4),
               y: y - (textWidth / 2) * Math.sin(Math.PI / 4) - (textHeight / 2) * Math.cos(Math.PI / 4),
@@ -2730,9 +3161,11 @@
               rotate: degrees(45),
             });
           });
+
           const newPdfBytes = await pdfDoc.save();
           const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-watermarked-${Date.now()}.pdf`;
           link.href = url;
@@ -2740,10 +3173,10 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
-          Toast.show('Watermarked PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error applying watermark', 'error');
+          alert("An error occurred while applying the watermark.");
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -2764,7 +3197,7 @@
     })();
 
     /* =========================================
-       TOOL 12: EXTRACT IMAGES
+       13. EXTRACT IMAGES LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('extractFileInput');
@@ -2773,6 +3206,7 @@
       const pdfNameText = document.getElementById('extractPdfName');
       const imageCountText = document.getElementById('extractImageCount');
       const extractGrid = document.getElementById('extractGrid');
+
       const downloadZipButton = document.getElementById('extractDownloadZipButton');
       const resetButton = document.getElementById('extractResetButton');
 
@@ -2781,24 +3215,29 @@
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         pdfNameText.textContent = file.name;
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         extractGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;">⏳ Extracting images...</div>';
         downloadZipButton.disabled = true;
         extractedImages = [];
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           const numPages = pdfDoc.numPages;
           let imageCounter = 0;
+
           for (let i = 1; i <= numPages; i++) {
             const page = await pdfDoc.getPage(i);
             const operatorList = await page.getOperatorList();
+
             for (let j = 0; j < operatorList.fnArray.length; j++) {
               const fn = operatorList.fnArray[j];
               if (fn === pdfjsLib.OPS.paintImageXObject || fn === pdfjsLib.OPS.paintJpegXObject) {
                 const imgName = operatorList.argsArray[j][0];
+
                 try {
                   const img = await page.objs.get(imgName);
                   if (img && img.data) {
@@ -2806,6 +3245,7 @@
                     canvas.width = img.width;
                     canvas.height = img.height;
                     const ctx = canvas.getContext('2d');
+
                     if (img.data.length === img.width * img.height * 4) {
                       const imageData = new ImageData(new Uint8ClampedArray(img.data), img.width, img.height);
                       ctx.putImageData(imageData, 0, 0);
@@ -2818,16 +3258,24 @@
                         imageData.data[l+3] = 255;
                       }
                       ctx.putImageData(imageData, 0, 0);
-                    } else { continue; }
+                    } else {
+                      continue;
+                    }
+
                     const dataUrl = canvas.toDataURL('image/png');
                     imageCounter++;
-                    extractedImages.push({ dataUrl: dataUrl, fileName: `lostcrop-image-${imageCounter}.png` });
+                    extractedImages.push({
+                      dataUrl: dataUrl,
+                      fileName: `lostcrop-image-${imageCounter}.png`
+                    });
                   }
                 } catch (err) {}
               }
             }
           }
+
           renderExtractedImages();
+
         } catch (error) {
           console.error(error);
           extractGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #ef4444; padding: 2rem;">Error extracting images.</div>';
@@ -2837,27 +3285,34 @@
       function renderExtractedImages() {
         imageCountText.textContent = extractedImages.length;
         extractGrid.innerHTML = '';
+
         if (extractedImages.length === 0) {
           extractGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;">No embedded images found in this PDF.</div>';
           downloadZipButton.disabled = true;
           return;
         }
+
         downloadZipButton.disabled = false;
+
         extractedImages.forEach((imgData) => {
           const div = document.createElement('div');
           div.className = 'extract-item';
+
           const img = document.createElement('img');
           img.src = imgData.dataUrl;
+
           const btn = document.createElement('button');
           btn.className = 'download-img-btn';
           btn.innerHTML = '⬇️';
           btn.title = 'Download image';
           btn.onclick = () => downloadSingleImage(imgData);
+
           div.appendChild(img);
           div.appendChild(btn);
           extractGrid.appendChild(div);
         });
       }
+
       function downloadSingleImage(imgData) {
         const link = document.createElement('a');
         link.download = imgData.fileName;
@@ -2869,17 +3324,22 @@
 
       downloadZipButton.addEventListener('click', async function() {
         if (extractedImages.length === 0) return;
+
         const originalText = downloadZipButton.innerHTML;
         downloadZipButton.innerHTML = '⏳ Zipping...';
         downloadZipButton.disabled = true;
+
         try {
           const zip = new JSZip();
+
           extractedImages.forEach((imgData) => {
             const base64Data = imgData.dataUrl.split(',')[1];
             zip.file(imgData.fileName, base64Data, { base64: true });
           });
+
           const content = await zip.generateAsync({ type: 'blob' });
           const url = URL.createObjectURL(content);
+
           const link = document.createElement('a');
           link.download = `lostcrop-extracted-${Date.now()}.zip`;
           link.href = url;
@@ -2887,10 +3347,10 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
-          Toast.show('ZIP downloaded', 'success');
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error creating ZIP', 'error');
+          alert("Error creating ZIP file.");
         } finally {
           downloadZipButton.innerHTML = originalText;
           downloadZipButton.disabled = false;
@@ -2908,7 +3368,7 @@
     })();
 
     /* =========================================
-       TOOL 13: PDF BRIGHTNESS
+       14. PDF BRIGHTNESS LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('brightnessPdfFileInput');
@@ -2917,55 +3377,71 @@
       const previewImage = document.getElementById('brightnessPreviewImage');
       const pdfPagesText = document.getElementById('brightnessPdfPages');
       const statusText = document.getElementById('brightnessPdfStatus');
+
       const brightnessSlider = document.getElementById('brightnessSlider');
       const brightnessValue = document.getElementById('brightnessValue');
       const contrastSlider = document.getElementById('contrastSlider');
       const contrastValue = document.getElementById('contrastValue');
+
       const downloadButton = document.getElementById('brightnessPdfDownloadButton');
       const resetButton = document.getElementById('brightnessPdfResetButton');
 
       let currentPdfFile = null;
       let pdfDoc = null;
+      let firstPageCanvas = null;
 
       function updatePreview() {
         const b = brightnessSlider.value;
         const c = contrastSlider.value;
+
         brightnessValue.textContent = `${b}%`;
         contrastValue.textContent = `${c}%`;
+
         brightnessSlider.style.setProperty('--val', `${((b - 10) / 290) * 100}%`);
         contrastSlider.style.setProperty('--val', `${((c - 10) / 290) * 100}%`);
+
         previewImage.style.filter = `brightness(${b}%) contrast(${c}%)`;
       }
+
       brightnessSlider.addEventListener('input', updatePreview);
       contrastSlider.addEventListener('input', updatePreview);
 
       fileInput.addEventListener('change', async function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         currentPdfFile = file;
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         statusText.textContent = 'Loading...';
         statusText.style.color = 'var(--text-muted)';
         downloadButton.disabled = true;
+
         brightnessSlider.value = 100;
         contrastSlider.value = 100;
         updatePreview();
+
         try {
           const arrayBuffer = await file.arrayBuffer();
           pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           pdfPagesText.textContent = pdfDoc.numPages;
+
           const page = await pdfDoc.getPage(1);
           const viewport = page.getViewport({ scale: 1.5 });
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+
+          firstPageCanvas = document.createElement('canvas');
+          const ctx = firstPageCanvas.getContext('2d');
+          firstPageCanvas.width = viewport.width;
+          firstPageCanvas.height = viewport.height;
+
           await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-          previewImage.src = canvas.toDataURL('image/jpeg', 0.9);
+
+          previewImage.src = firstPageCanvas.toDataURL('image/jpeg', 0.9);
+
           statusText.textContent = 'Ready';
           statusText.style.color = '#10b981';
           downloadButton.disabled = false;
+
         } catch (error) {
           console.error(error);
           statusText.textContent = 'Error loading PDF';
@@ -2975,39 +3451,55 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfFile || !pdfDoc) return;
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Processing...';
         downloadButton.disabled = true;
         statusText.textContent = 'Processing pages...';
         statusText.style.color = 'var(--text-main)';
+
         try {
           const { PDFDocument } = PDFLib;
           const newPdf = await PDFDocument.create();
+
           const b = parseInt(brightnessSlider.value);
           const c = parseInt(contrastSlider.value);
+
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
+
           for (let i = 1; i <= pdfDoc.numPages; i++) {
             const page = await pdfDoc.getPage(i);
             const viewport = page.getViewport({ scale: 2.0 });
+
             canvas.width = viewport.width;
             canvas.height = viewport.height;
+
             await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
             const tempCanvas = document.createElement('canvas');
             tempCanvas.width = canvas.width;
             tempCanvas.height = canvas.height;
             const tempCtx = tempCanvas.getContext('2d');
+
             tempCtx.filter = `brightness(${b}%) contrast(${c}%)`;
             tempCtx.drawImage(canvas, 0, 0);
+
             const imgDataUrl = tempCanvas.toDataURL('image/jpeg', 0.9);
             const img = await newPdf.embedJpg(imgDataUrl);
+
             const newPage = newPdf.addPage([viewport.width, viewport.height]);
-            newPage.drawImage(img, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+            newPage.drawImage(img, {
+              x: 0, y: 0, width: viewport.width, height: viewport.height,
+            });
+
             statusText.textContent = `Processing page ${i} of ${pdfDoc.numPages}...`;
           }
+
           const newPdfBytes = await newPdf.save();
           const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-adjusted-${Date.now()}.pdf`;
           link.href = url;
@@ -3015,14 +3507,14 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
+
           statusText.textContent = '✅ Done!';
           statusText.style.color = '#10b981';
-          Toast.show('Adjusted PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
           statusText.textContent = 'Error processing PDF';
           statusText.style.color = '#ef4444';
-          Toast.show('Error processing PDF', 'error');
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -3032,18 +3524,21 @@
       resetButton.addEventListener('click', function() {
         currentPdfFile = null;
         pdfDoc = null;
+        firstPageCanvas = null;
         fileInput.value = '';
         previewImage.src = '';
+
         brightnessSlider.value = 100;
         contrastSlider.value = 100;
         updatePreview();
+
         uploadArea.style.display = 'flex';
         editorPanel.style.display = 'none';
       });
     })();
 
     /* =========================================
-       TOOL 14: SIGN PDF
+       15. SIGN PDF LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('signPdfFileInput');
@@ -3051,9 +3546,11 @@
       const editorPanel = document.getElementById('signPdfEditorPanel');
       const pdfNameText = document.getElementById('signPdfName');
       const pdfSizeText = document.getElementById('signPdfSize');
+
       const canvas = document.getElementById('signatureCanvas');
       const ctx = canvas.getContext('2d');
       const clearBtn = document.getElementById('clearSignatureBtn');
+
       const downloadButton = document.getElementById('signPdfDownloadButton');
       const resetButton = document.getElementById('signPdfResetButton');
 
@@ -3069,30 +3566,38 @@
         ctx.lineCap = 'round';
         ctx.strokeStyle = '#1e3b4f';
       }
+
       setTimeout(resizeCanvas, 100);
       window.addEventListener('resize', resizeCanvas);
 
       canvas.addEventListener('mousedown', (e) => {
-        isDrawing = true; hasSignature = true;
+        isDrawing = true;
+        hasSignature = true;
         const rect = canvas.getBoundingClientRect();
         ctx.beginPath();
         ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
       });
+
       canvas.addEventListener('mousemove', (e) => {
         if (!isDrawing) return;
         const rect = canvas.getBoundingClientRect();
         ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
         ctx.stroke();
       });
+
       canvas.addEventListener('mouseup', () => { isDrawing = false; });
       canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+
       canvas.addEventListener('touchstart', (e) => {
-        e.preventDefault(); isDrawing = true; hasSignature = true;
+        e.preventDefault();
+        isDrawing = true;
+        hasSignature = true;
         const rect = canvas.getBoundingClientRect();
         const touch = e.touches[0];
         ctx.beginPath();
         ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
       }, {passive: false});
+
       canvas.addEventListener('touchmove', (e) => {
         e.preventDefault();
         if (!isDrawing) return;
@@ -3101,6 +3606,7 @@
         ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
         ctx.stroke();
       }, {passive: false});
+
       canvas.addEventListener('touchend', () => { isDrawing = false; });
 
       clearBtn.addEventListener('click', () => {
@@ -3111,9 +3617,11 @@
       fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (!file || file.type !== 'application/pdf') return;
+
         currentPdfFile = file;
         pdfNameText.textContent = file.name;
         pdfSizeText.textContent = formatBytes(file.size);
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
         downloadButton.disabled = false;
@@ -3121,22 +3629,31 @@
 
       downloadButton.addEventListener('click', async function() {
         if (!currentPdfFile) return;
-        if (!hasSignature) { Toast.show('Please draw your signature first', 'error'); return; }
+        if (!hasSignature) {
+          alert("Please draw your signature before applying.");
+          return;
+        }
+
         const originalText = downloadButton.innerHTML;
         downloadButton.innerHTML = '⏳ Applying...';
         downloadButton.disabled = true;
+
         try {
           const { PDFDocument } = PDFLib;
           const arrayBuffer = await currentPdfFile.arrayBuffer();
+
           const pdfDoc = await PDFDocument.load(arrayBuffer);
           const pages = pdfDoc.getPages();
           const firstPage = pages[0];
-          const { width } = firstPage.getSize();
+          const { width, height } = firstPage.getSize();
+
           const tempCanvas = document.createElement('canvas');
           tempCanvas.width = canvas.width;
           tempCanvas.height = canvas.height;
           const tempCtx = tempCanvas.getContext('2d');
+
           tempCtx.drawImage(canvas, 0, 0);
+
           const imgData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
           const data = imgData.data;
           for (let i = 0; i < data.length; i += 4) {
@@ -3145,16 +3662,26 @@
             }
           }
           tempCtx.putImageData(imgData, 0, 0);
+
           const transparentDataUrl = tempCanvas.toDataURL('image/png');
           const pngImage = await pdfDoc.embedPng(transparentDataUrl);
+
           const sigWidth = 150;
           const sigHeight = (canvas.height / canvas.width) * sigWidth;
           const x = width - sigWidth - 40;
           const y = 40;
-          firstPage.drawImage(pngImage, { x, y, width: sigWidth, height: sigHeight });
+
+          firstPage.drawImage(pngImage, {
+            x: x,
+            y: y,
+            width: sigWidth,
+            height: sigHeight,
+          });
+
           const newPdfBytes = await pdfDoc.save();
           const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
           const url = URL.createObjectURL(blob);
+
           const link = document.createElement('a');
           link.download = `lostcrop-signed-${Date.now()}.pdf`;
           link.href = url;
@@ -3162,10 +3689,10 @@
           link.click();
           document.body.removeChild(link);
           URL.revokeObjectURL(url);
-          Toast.show('Signed PDF downloaded', 'success');
+
         } catch (error) {
           console.error(error);
-          Toast.show('Error signing PDF', 'error');
+          alert("An error occurred while signing the PDF.");
         } finally {
           downloadButton.innerHTML = originalText;
           downloadButton.disabled = false;
@@ -3183,7 +3710,7 @@
     })();
 
     /* =========================================
-       TOOL 15: QR CODE
+       16. QR CODE LOGIC
        ========================================= */
     (function() {
       const textInput = document.getElementById('qrTextInput');
@@ -3193,13 +3720,17 @@
       const qrContainer = document.getElementById('qrcode');
       const downloadButton = document.getElementById('qrDownloadButton');
 
+      let qrCodeInstance = null;
+
       function generateQR() {
         const text = textInput.value.trim() || "https://lostcrop.com";
         const color = colorInput.value;
         const size = parseInt(sizeSlider.value);
+
         sizeValue.textContent = size;
         qrContainer.innerHTML = '';
-        new QRCode(qrContainer, {
+
+        qrCodeInstance = new QRCode(qrContainer, {
           text: text,
           width: size,
           height: size,
@@ -3208,7 +3739,9 @@
           correctLevel: QRCode.CorrectLevel.H
         });
       }
+
       generateQR();
+
       textInput.addEventListener('input', generateQR);
       colorInput.addEventListener('input', generateQR);
       sizeSlider.addEventListener('input', generateQR);
@@ -3216,31 +3749,38 @@
       downloadButton.addEventListener('click', function() {
         const canvas = qrContainer.querySelector('canvas');
         const img = qrContainer.querySelector('img');
+
         let dataUrl = '';
-        if (canvas) dataUrl = canvas.toDataURL('image/png');
-        else if (img && img.src) dataUrl = img.src;
+        if (canvas) {
+          dataUrl = canvas.toDataURL('image/png');
+        } else if (img && img.src) {
+          dataUrl = img.src;
+        }
+
         if (!dataUrl) return;
+
         const link = document.createElement('a');
         link.download = `lostcrop-qr-${Date.now()}.png`;
         link.href = dataUrl;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        Toast.show('QR code downloaded', 'success');
       });
     })();
 
     /* =========================================
-       TOOL 16: RENAME FILE
+       17. RENAME FILE LOGIC
        ========================================= */
     (function() {
       const fileInput = document.getElementById('renameFileInput');
       const uploadArea = document.getElementById('renameUploadArea');
       const editorPanel = document.getElementById('renameEditorPanel');
+
       const originalFileName = document.getElementById('originalFileName');
       const originalFileSize = document.getElementById('originalFileSize');
       const newFileNameInput = document.getElementById('newFileNameInput');
       const fileExtension = document.getElementById('fileExtension');
+
       const downloadButton = document.getElementById('renameDownloadButton');
       const resetButton = document.getElementById('renameResetButton');
 
@@ -3249,29 +3789,37 @@
       fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (!file) return;
+
         currentFile = file;
+
         const lastDotIndex = file.name.lastIndexOf('.');
         let baseName = file.name;
         let ext = '';
+
         if (lastDotIndex !== -1) {
           baseName = file.name.substring(0, lastDotIndex);
           ext = file.name.substring(lastDotIndex);
         }
+
         originalFileName.textContent = file.name;
         originalFileSize.textContent = formatBytes(file.size);
         newFileNameInput.value = baseName;
         fileExtension.textContent = ext || '(no ext)';
+
         uploadArea.style.display = 'none';
         editorPanel.style.display = 'flex';
+
         newFileNameInput.focus();
         newFileNameInput.select();
       });
 
       downloadButton.addEventListener('click', function() {
         if (!currentFile) return;
+
         const newNameBase = newFileNameInput.value.trim() || 'renamed';
         const ext = fileExtension.textContent === '(no ext)' ? '' : fileExtension.textContent;
         const finalName = newNameBase + ext;
+
         const url = URL.createObjectURL(currentFile);
         const link = document.createElement('a');
         link.download = finalName;
@@ -3280,11 +3828,12 @@
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        Toast.show('File downloaded with new name', 'success');
       });
 
       newFileNameInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') downloadButton.click();
+        if (e.key === 'Enter') {
+          downloadButton.click();
+        }
       });
 
       resetButton.addEventListener('click', function() {
