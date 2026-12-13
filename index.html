@@ -3640,82 +3640,116 @@
       });
     })();
 
-    /* =========================================
-       17. RENAME FILE LOGIC
-       ========================================= */
-    (function() {
-      const fileInput = document.getElementById('renameFileInput');
-      const uploadArea = document.getElementById('renameUploadArea');
-      const editorPanel = document.getElementById('renameEditorPanel');
+        /* =========================================
+           17. RENAME FILE LOGIC
+           ========================================= */
+        (function() {
+          const fileInput = document.getElementById('renameFileInput');
+          const uploadArea = document.getElementById('renameUploadArea');
+          const editorPanel = document.getElementById('renameEditorPanel');
 
-      const originalFileName = document.getElementById('originalFileName');
-      const originalFileSize = document.getElementById('originalFileSize');
-      const newFileNameInput = document.getElementById('newFileNameInput');
-      const fileExtension = document.getElementById('fileExtension');
+          const originalFileName = document.getElementById('originalFileName');
+          const originalFileSize = document.getElementById('originalFileSize');
+          const newFileNameInput = document.getElementById('newFileNameInput');
+          const fileExtension = document.getElementById('fileExtension');
 
-      const downloadButton = document.getElementById('renameDownloadButton');
-      const resetButton = document.getElementById('renameResetButton');
+          const downloadButton = document.getElementById('renameDownloadButton');
+          const resetButton = document.getElementById('renameResetButton');
 
-      let currentFile = null;
+          let currentFile = null;
 
-      fileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
+          fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
 
-        currentFile = file;
+            currentFile = file;
 
-        const lastDotIndex = file.name.lastIndexOf('.');
-        let baseName = file.name;
-        let ext = '';
+            const lastDotIndex = file.name.lastIndexOf('.');
+            let baseName = file.name;
+            let ext = '';
 
-        if (lastDotIndex !== -1) {
-          baseName = file.name.substring(0, lastDotIndex);
-          ext = file.name.substring(lastDotIndex);
-        }
+            if (lastDotIndex !== -1) {
+              baseName = file.name.substring(0, lastDotIndex);
+              ext = file.name.substring(lastDotIndex);
+            }
 
-        originalFileName.textContent = file.name;
-        originalFileSize.textContent = formatBytes(file.size);
-        newFileNameInput.value = baseName;
-        fileExtension.textContent = ext || '(no ext)';
+            originalFileName.textContent = file.name;
+            originalFileSize.textContent = formatBytes(file.size);
+            newFileNameInput.value = baseName;
+            fileExtension.textContent = ext || '(no ext)';
 
-        uploadArea.style.display = 'none';
-        editorPanel.style.display = 'flex';
+            uploadArea.style.display = 'none';
+            editorPanel.style.display = 'flex';
 
-        newFileNameInput.focus();
-        newFileNameInput.select();
-      });
+            newFileNameInput.focus();
+            newFileNameInput.select();
+          });
 
-      downloadButton.addEventListener('click', function() {
-        if (!currentFile) return;
+          downloadButton.addEventListener('click', async function() {
+            if (!currentFile) return;
 
-        const newNameBase = newFileNameInput.value.trim() || 'renamed';
-        const ext = fileExtension.textContent === '(no ext)' ? '' : fileExtension.textContent;
-        const finalName = newNameBase + ext;
+            const newNameBase = newFileNameInput.value.trim() || 'renamed';
+            const ext = fileExtension.textContent === '(no ext)' ? '' : fileExtension.textContent;
+            const finalName = newNameBase + ext;
+            const isPdf = /\.pdf$/i.test(ext);
 
-        const url = URL.createObjectURL(currentFile);
-        const link = document.createElement('a');
-        link.download = finalName;
-        link.href = url;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-      });
+            const originalText = downloadButton.innerHTML;
+            downloadButton.innerHTML = '⏳ Renaming...';
+            downloadButton.disabled = true;
 
-      newFileNameInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-          downloadButton.click();
-        }
-      });
+            try {
+              let outBlob;
 
-      resetButton.addEventListener('click', function() {
-        currentFile = null;
-        fileInput.value = '';
-        newFileNameInput.value = '';
-        uploadArea.style.display = 'flex';
-        editorPanel.style.display = 'none';
-      });
-    })();
-  </script>
-</body>
-</html>
+              if (isPdf && window.PDFLib) {
+                // Rewrite the PDF's internal /Title metadata so the new name
+                // appears when the file is opened, not just as the filename.
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await currentFile.arrayBuffer();
+                const pdfDoc = await PDFDocument.load(arrayBuffer);
+                pdfDoc.setTitle(newNameBase);
+                const bytes = await pdfDoc.save();
+                outBlob = new Blob([bytes], { type: 'application/pdf' });
+              } else {
+                // Non-PDF: just rewrap the bytes with the new download name.
+                outBlob = new Blob([currentFile], {
+                  type: currentFile.type || 'application/octet-stream'
+                });
+              }
+
+              const url = URL.createObjectURL(outBlob);
+              const link = document.createElement('a');
+              link.download = finalName;
+              link.href = url;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              URL.revokeObjectURL(url);
+            } catch (err) {
+              console.error(err);
+              alert('Could not rename this file: ' + err.message);
+            } finally {
+              downloadButton.innerHTML = originalText;
+              downloadButton.disabled = false;
+            }
+          });
+
+          newFileNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+              downloadButton.click();
+            }
+          });
+
+          resetButton.addEventListener('click', function() {
+            currentFile = null;
+            fileInput.value = '';
+            newFileNameInput.value = '';
+            originalFileName.textContent = 'file.txt';
+            originalFileSize.textContent = '0 KB';
+            fileExtension.textContent = '.ext';
+            uploadArea.style.display = 'flex';
+            editorPanel.style.display = 'none';
+          });
+        })();
+      </script>
+    </body>
+    </html>
